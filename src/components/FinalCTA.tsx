@@ -88,7 +88,7 @@ const FinalCTA = () => {
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-soft-pink-darker rounded-full"></div>
-                <span>גישה לכל החיים</span>
+                <span>גישה לשנה שלמה</span>
               </div>
             </div>
           </div>

@@ -164,7 +164,7 @@ const Results = () => {
           <div className="flex flex-col items-center justify-center my-10">
             <div className="mb-4 text-xl font-inter text-center">
               מחיר מיוחד לנרשמות עכשיו{" "}
-              <span className="font-extrabold text-turquoise">179 ₪</span>{" "}
+              <span className="font-extrabold text-turquoise">229 ₪</span>{" "}
               במקום{" "}
               <span className="line-through text-muted-foreground">279 ₪</span>
             </div>

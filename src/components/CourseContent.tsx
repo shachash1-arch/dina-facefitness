@@ -160,7 +160,7 @@ const CourseContent = () => {
           {/* Course Benefits Summary */}
           <div className="mt-16 p-10 bg-gradient-primary rounded-3xl text-center text-white animate-fade-in">
             <h3 className="font-playfair text-2xl font-bold mb-6">
-              קורס דיגיטלי מלא עם גישה לכל החיים
+              קורס דיגיטלי מלא עם גישה קלה לכל השיעורים
             </h3>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="space-y-2">
@@ -170,8 +170,8 @@ const CourseContent = () => {
               </div>
               <div className="space-y-2">
                 <div className="text-3xl">♾️</div>
-                <h4 className="font-semibold">גישה לכל החיים</h4>
-                <p className="text-sm opacity-90">רכישה חד פעמית עם גישה בלתי מוגבלת</p>
+                <h4 className="font-semibold">גישה למשך שנה שלמה</h4>
+                <p className="text-sm opacity-90">צפיה מכל מקום</p>
               </div>
               <div className="space-y-2">
                 <div className="text-3xl">📞</div>

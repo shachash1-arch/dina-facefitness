@@ -28,23 +28,58 @@ const HeroSection = () => {
               No Surgery Face Lift
             </span>
             <br />
-            מראה צעיר וזוהר - בלי זריקות רק עם אימון פנים
+            <span className="font-playfair text-muted-foreground text-4xl md:text-6xl" dir="rtl" lang="he">עייפה ממראה עייף?</span>
+            <br />
+            <span className="font-playfair text-muted-foreground text-4xl md:text-6xl" dir="rtl" lang="he">גלי ליפטינג טבעי לפנים - בלי בוטוקס!</span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-inter">
-            הסוד לפנים חטובות ורעננות רק בידיים שלך
+          {/* פסקה 1 — כחול */}
+          <p className="text-2xl md:text-3xl text-[#7b9ebd] max-w-3xl mx-auto leading-relaxed font-inter" dir="rtl" lang="he">
+            העור התרכך, הלחיים ירדו,
             <br />
-            חמש שנות ידע, מחקר ותרגול מרוכזות בקורס אחד
+            והמראה כבר לא משקפת איך שאת מרגישה מבפנים.
           </p>
 
           <div
             className="text-center mb-8 animate-fade-in"
             style={{ animationDelay: "300ms" }}
           >
-            <p className="text-lg text-muted-foreground mb-6">
-              אם גם את רוצה שינוי אמיתי – הגעת למקום הנכון
+            {/* פסקה 2 — כחול */}
+            <p className="text-xl text-[#7b9ebd] mb-6 leading-loose" dir="rtl" lang="he">
+              ואז מתחילות לרוץ המחשבות…
               <br />
-              העניקי לפנים שלך חיוניות חדשה בצורה טבעית, בטוחה, ותראי תוצאות כבר תוך שבועות.
+              אולי אני צריכה הזרקות? אולי זה פשוט הגיל? אולי כבר מאוחר מדי לשנות?
+            </p>
+
+            {/* פסקה 3 — כחול-אפור */}
+            <p className="text-xl text-[#7b9ebd] mb-6 leading-loose" dir="rtl" lang="he">
+              אבל האמת היא — זה לא מאוחר מדי. הפנים שלך לא ״נפלו״,
+              <br />
+              הן פשוט איבדו חיזוק ותמיכה מבפנים.
+              <br /><br />
+              יש דרך להרים, לחזק ולפסל את הפנים,
+              <br />
+              ✗ בלי הזרקות, ✗ בלי בוטוקס — רק בעזרת תרגול נכון עם השרירים.
+            </p>
+
+            {/* פסקה 4 — סגול */}
+            <p className="text-xl text-[#b07ab0] mb-6 leading-loose" dir="rtl" lang="he">
+              את יכולה להחזיר את הפנים שלך,
+              <br />
+              להרגיש את העור מתוח יותר, את הלחיים מלאות ומעוצבות,
+              <br />
+              ולראות את עצמך במראה כפי שאת מרגישה מבפנים.
+            </p>
+
+            {/* פסקה 5 — ורוד */}
+            <p className="text-xl text-[#e8a0a0] mb-6 leading-loose" dir="rtl" lang="he">
+              <span className="font-semibold">✔ תרגול פשוט בבית</span>{" "}
+              <span className="font-semibold">✔ מתאים לכל גיל</span>{" "}
+              <span className="font-semibold">✔ תוצאות שנראות לעין</span>
+              <br /><br />
+              <span className="font-bold text-foreground">אז… מה את בוחרת?</span>
+              <br />
+              להסתכל במראה ולראות את עצמך משתנה, או להמשיך לקבל את המצב כמו שהוא?
             </p>
           </div>
 
@@ -52,7 +87,7 @@ const HeroSection = () => {
           <div className="flex flex-col items-center justify-center mb-8 mt-2">
             <div className="mb-4 text-xl font-inter text-center">
               מחיר מיוחד לנרשמות עכשיו{" "}
-              <span className="font-extrabold text-turquoise">179 ₪</span>{" "}
+              <span className="font-extrabold text-turquoise">229 ₪</span>{" "}
               במקום{" "}
               <span className="line-through text-muted-foreground">279 ₪</span>
             </div>
