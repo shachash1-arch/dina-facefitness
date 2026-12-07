@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Dina Face Fitness – סרטון אימון</title>
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: #10181c; color: #fff;
+      font-family: "Heebo", "Assistant", Arial, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100%; padding: 12px;
+    }
+    .player {
+      position: relative; width: 100%;
+      max-width: min(480px, calc((100vh - 110px) * 9 / 16));
+      aspect-ratio: 9 / 16; background: #000; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    }
+    video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+    /* clickable area exactly over the yellow button drawn in the video (last 10s) */
+    .hotspot {
+      position: absolute; left: 10%; right: 10%; top: 80%; height: 14%;
+      display: none; cursor: pointer; border-radius: 60px;
+    }
+    .hotspot.on { display: block; }
+    .end {
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center;
+      background: rgba(10,16,20,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .end.on { display: flex; }
+    .end h2 { margin: 0; font-size: clamp(20px, 5.5vw, 28px); font-weight: 700; line-height: 1.3; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; direction: ltr;
+      background: #ffd21f; color: #111; text-decoration: none; font-weight: 800;
+      font-size: clamp(18px, 5vw, 24px); padding: 16px 28px; border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(255,210,31,.35); animation: pulse 1.6s ease-in-out infinite;
+    }
+    .btn svg { width: 1.1em; height: 1.1em; }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    .replay {
+      background: none; border: 1px solid rgba(255,255,255,.5); color: #fff; font: inherit;
+      font-size: 16px; padding: 8px 20px; border-radius: 999px; cursor: pointer;
+    }
+    .below { margin-top: 14px; font-size: 15px; opacity: .85; }
+    .below a { color: #ffd21f; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="player">
+    <video id="v" src="dina-video.mp4" poster="dina-video-poster.jpg" controls playsinline preload="metadata"></video>
+    <a class="hotspot" id="hot" href="https://dinafacefitness.com/" target="_blank" rel="noopener" aria-label="dinafacefitness.com"></a>
+    <div class="end" id="end">
+      <h2>לפרטים והרשמה לקורס</h2>
+      <a class="btn" href="https://dinafacefitness.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+        dinafacefitness.com
+      </a>
+      <button class="replay" id="replay">↺ לצפייה חוזרת</button>
+    </div>
+  </div>
+  <div class="below">לפרטים והרשמה: <a href="https://dinafacefitness.com/" target="_blank" rel="noopener">dinafacefitness.com</a></div>
+
+  <script>
+    const v = document.getElementById('v'), hot = document.getElementById('hot'),
+          end = document.getElementById('end');
+    v.addEventListener('timeupdate', () => {
+      hot.classList.toggle('on', v.duration > 0 && v.currentTime >= v.duration - 10 && !v.ended);
+    });
+    v.addEventListener('ended', () => {
+      hot.classList.remove('on'); end.classList.add('on');
+      if (document.fullscreenElement) document.exitFullscreen();
+      if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen();
+    });
+    v.addEventListener('play', () => end.classList.remove('on'));
+    document.getElementById('replay').onclick = () => { v.currentTime = 0; v.play(); };
+  </script>
+</body>
+</html>
