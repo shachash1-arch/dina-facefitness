@@ -1,0 +1,107 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { api } from "@/lib/supabase";
+import { useAuthErrorHandler } from "@/lib/useCourseAuth";
+
+interface Row { email: string; name: string; course_id: string; created_at: string; expires_at: string | null; last_login: string | null; }
+interface Course { id: string; title: string; }
+
+const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("he-IL") : "—");
+
+export default function Admin() {
+  const onAuthError = useAuthErrorHandler();
+  const [rows, setRows] = useState<Row[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [denied, setDenied] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [form, setForm] = useState({ fullName: "", email: "", courseId: "", months: "12" });
+
+  const load = async () => {
+    try {
+      const r = await api<{ customers: Row[]; courses: Course[] }>("admin-customers");
+      setRows(r.customers); setCourses(r.courses);
+      setForm((f) => ({ ...f, courseId: f.courseId || r.courses[0]?.id || "" }));
+    } catch (e: any) {
+      if (await onAuthError(e)) return;
+      if (e?.code === "not_admin") setDenied(true); else setMsg("שגיאה בטעינה: " + (e?.message || ""));
+    }
+  };
+  useEffect(() => { load(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+
+  const post = async (body: object, okText: string) => {
+    setBusy(true); setMsg("");
+    try { await api("admin-customers", { method: "POST", body: JSON.stringify(body) }); setMsg("✓ " + okText); await load(); return true; }
+    catch (e: any) { if (!(await onAuthError(e))) setMsg("✗ שגיאה: " + (e?.message || e?.code)); return false; }
+    finally { setBusy(false); }
+  };
+
+  const add = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (await post({ action: "add", ...form }, `נשלח מייל עם פרטי כניסה ל-${form.email}`)) setForm((f) => ({ ...f, fullName: "", email: "" }));
+  };
+
+  const courseTitle = (id: string) => courses.find((c) => c.id === id)?.title || "";
+
+  if (denied) return <div dir="rtl" className="p-10 text-center">אין הרשאה לעמוד זה. <Link to="/dashboard" className="text-purple-700">חזרה</Link></div>;
+
+  return (
+    <div dir="rtl" className="min-h-screen bg-gray-50">
+      <header className="bg-white shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+          <h1 className="text-xl font-bold text-gray-900">ניהול לקוחות</h1>
+          <Link to="/dashboard" className="text-sm text-gray-600">→ לאזור האישי</Link>
+        </div>
+      </header>
+      <main className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+        <form onSubmit={add} className="bg-white rounded-xl shadow p-6">
+          <h2 className="font-semibold text-lg mb-1">הוספת לקוחה</h2>
+          <p className="text-sm text-gray-500 mb-4">נוצר חשבון עם סיסמה אישית, והלקוחה מקבלת מייל עם פרטי הכניסה. אם הלקוחה כבר קיימת — הגישה מתחדשת ונשלחת לה סיסמה חדשה.</p>
+          <div className="grid md:grid-cols-4 gap-3">
+            <input required placeholder="שם מלא" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="border rounded-lg px-3 py-2" />
+            <input required type="email" dir="ltr" placeholder="email@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="border rounded-lg px-3 py-2" />
+            <select value={form.courseId} onChange={(e) => setForm({ ...form, courseId: e.target.value })} className="border rounded-lg px-3 py-2">
+              {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+            </select>
+            <select value={form.months} onChange={(e) => setForm({ ...form, months: e.target.value })} className="border rounded-lg px-3 py-2">
+              <option value="12">גישה לשנה</option><option value="6">חצי שנה</option><option value="24">שנתיים</option><option value="120">ללא הגבלה (10 שנים)</option>
+            </select>
+          </div>
+          <button disabled={busy} className="mt-4 bg-purple-600 text-white px-6 py-2 rounded-lg font-semibold disabled:opacity-50">{busy ? "שולח..." : "הוספה ושליחת מייל"}</button>
+        </form>
+
+        {msg && <div className="bg-white border rounded-lg px-4 py-3">{msg}</div>}
+
+        <div className="bg-white rounded-xl shadow overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-gray-100 text-gray-600">
+              <tr><th className="p-3 text-right">שם</th><th className="p-3 text-right">אימייל</th><th className="p-3 text-right">קורס</th><th className="p-3 text-right">גישה עד</th><th className="p-3 text-right">כניסה אחרונה</th><th className="p-3"></th></tr>
+            </thead>
+            <tbody>
+              {rows.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-gray-500">אין עדיין לקוחות</td></tr>}
+              {rows.map((r) => (
+                <tr key={r.email + r.course_id} className="border-t">
+                  <td className="p-3">{r.name}</td>
+                  <td className="p-3" dir="ltr">{r.email}</td>
+                  <td className="p-3">{courseTitle(r.course_id)}</td>
+                  <td className="p-3">{fmt(r.expires_at)}</td>
+                  <td className="p-3">{fmt(r.last_login)}</td>
+                  <td className="p-3 whitespace-nowrap space-x-reverse space-x-3">
+                    <button disabled={busy} className="text-purple-700 hover:underline"
+                      onClick={() => confirm(`לשלוח ל-${r.email} סיסמה חדשה? הסיסמה הישנה תפסיק לעבוד.`) && post({ action: "reset", email: r.email }, `נשלחה סיסמה חדשה ל-${r.email}`)}>
+                      סיסמה חדשה
+                    </button>
+                    <button disabled={busy} className="text-red-600 hover:underline"
+                      onClick={() => confirm(`להסיר את הגישה של ${r.email} לקורס?`) && post({ action: "remove", email: r.email, courseId: r.course_id }, `הגישה של ${r.email} הוסרה`)}>
+                      הסרת גישה
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  );
+}
