@@ -4,7 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { supabase, api } from "@/lib/supabase";
 import { useAuthErrorHandler } from "@/lib/useCourseAuth";
 
-interface Course { id: string; title: string; description: string; expires_at: string | null; expired: boolean; }
+interface Course { id: string; title: string; description: string; expires_at: string | null; expired: boolean; coming_soon?: boolean; }
 interface MoreCourse { id: string; title: string; description: string; sales_url: string; coming_soon?: boolean; }
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("he-IL");
@@ -114,9 +114,9 @@ export default function Dashboard() {
                       {c.expired ? `הגישה הסתיימה ב-${fmt(c.expires_at)}` : `גישה עד ${fmt(c.expires_at)}`}
                     </p>
                   )}
-                  <button disabled={c.expired} onClick={() => navigate(`/course/${c.id}`)}
+                  <button disabled={c.expired || c.coming_soon} onClick={() => navigate(`/course/${c.id}`)}
                     className="w-full bg-gradient-primary hover:shadow-glow text-white py-2.5 rounded-full font-semibold disabled:opacity-40">
-                    צפייה בקורס ▶
+                    {c.coming_soon ? "הקורס יעלה בקרוב ⏳" : "צפייה בקורס ▶"}
                   </button>
                 </div>
               </div>

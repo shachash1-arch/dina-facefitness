@@ -15,7 +15,7 @@ export default function CoursePlayer() {
   const onAuthError = useAuthErrorHandler();
   const frameRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
-  const [problem, setProblem] = useState<"" | "no_access" | "expired" | "error">("");
+  const [problem, setProblem] = useState<"" | "no_access" | "expired" | "coming_soon" | "error">("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
@@ -48,7 +48,7 @@ export default function CoursePlayer() {
         await loadVideo();
       } catch (e) {
         if (await onAuthError(e)) return;
-        setProblem(e instanceof ApiError && (e.code === "no_access" || e.code === "expired") ? e.code : "error");
+        setProblem(e instanceof ApiError && (e.code === "no_access" || e.code === "expired" || e.code === "coming_soon") ? e.code : "error");
       } finally {
         setLoading(false);
       }
@@ -93,6 +93,7 @@ export default function CoursePlayer() {
   if (problem) {
     const text = {
       no_access: ["אין לך גישה לקורס זה", "כדי לצפות בקורס צריך לרכוש אותו."],
+      coming_soon: ["הקורס יעלה בקרוב ⏳", "הקורס כבר רשום על שמך. נעדכן אותך במייל ברגע שהשיעורים יהיו זמינים."],
       expired: ["תקופת הגישה לקורס הסתיימה", "לחידוש הגישה כתבי לנו: dinafacefitness@gmail.com"],
       error: ["משהו השתבש", "נסי לרענן את הדף. אם זה חוזר, כתבי לנו: dinafacefitness@gmail.com"],
     }[problem];
