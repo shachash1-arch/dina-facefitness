@@ -82,7 +82,10 @@ export default function Dashboard() {
         )}
 
         <div className="mb-8">
-          <h2 className="font-playfair text-3xl md:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">שלום{name ? `, ${name}` : ""} 👋</h2>
+          <h2 className="font-playfair text-3xl md:text-4xl font-bold mb-2 flex items-center gap-3">
+            <span className="bg-gradient-primary bg-clip-text text-transparent">שלום{name ? `, ${name}` : ""}</span>
+            <span aria-hidden>👋</span>
+          </h2>
           <p className="text-gray-600">ברוכה הבאה לאזור האישי שלך</p>
         </div>
 
