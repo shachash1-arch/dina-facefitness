@@ -139,7 +139,7 @@ export default function Dashboard() {
                     <p className="text-gray-600 text-sm mb-6 line-clamp-2">{c.description}</p>
                     <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
                       className="block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition">
-                      לפרטים ורכישה
+                      לרכישה 🛒
                     </a>
                   </div>
                 </div>
