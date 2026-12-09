@@ -125,18 +125,18 @@ export default function Dashboard() {
         )}
         {more.length > 0 && (
           <section className="mt-16">
-            <h3 className="font-playfair text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">קורסים נוספים</h3>
-            <p className="text-muted-foreground mb-6">רוצה להמשיך להתקדם? אלה הקורסים הנוספים שלי</p>
+            <h3 className="text-xl font-semibold text-gray-900 mb-1">קורסים נוספים</h3>
+            <p className="text-muted-foreground mb-4">רוצה להמשיך להתקדם? אלה הקורסים הנוספים שלי</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {more.map((c) => (
-                <div key={c.id} className="bg-white/80 rounded-3xl shadow-soft overflow-hidden border border-soft-pink-darker/40">
-                  <div className="bg-gradient-soft h-32 flex items-center justify-center text-5xl relative">
-                    <span aria-hidden>✨</span>
-                    <span className="absolute top-3 left-3 text-xs bg-white/90 rounded-full px-3 py-1 text-muted-foreground">🔒 עוד לא ברשותך</span>
+                <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
+                  <div className="bg-gradient-primary h-40 flex items-center justify-center text-white text-6xl relative">
+                    <span aria-hidden>🎬</span>
+                    <span className="absolute top-3 left-3 text-xs bg-white/90 rounded-full px-3 py-1 text-foreground">🔒 עוד לא ברשותך</span>
                   </div>
                   <div className="p-6">
                     <h4 className="font-playfair text-xl font-bold text-foreground mb-2">{c.title}</h4>
-                    <p className="text-muted-foreground text-sm mb-5 line-clamp-3">{c.description}</p>
+                    <p className="text-gray-600 text-sm mb-6 line-clamp-2">{c.description}</p>
                     <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
                       className="block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition">
                       לפרטים ורכישה
