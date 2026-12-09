@@ -16,7 +16,9 @@ export default function Admin() {
   const [denied, setDenied] = useState(false);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  const [form, setForm] = useState({ fullName: "", email: "", courseId: "", months: "12" });
+  const [form, setForm] = useState({ fullName: "", email: "", courseId: "", months: "12", upgrade: false });
+  // returning customers: No Surgery FaceLift → 5 years, other courses → 3 years
+  const veteranMonths = (courseId: string) => (/facelift/i.test(courses.find((c) => c.id === courseId)?.title || "") ? "60" : "36");
 
   const load = async () => {
     try {
@@ -39,7 +41,7 @@ export default function Admin() {
 
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (await post({ action: "add", ...form }, `נשלח מייל עם פרטי כניסה ל-${form.email}`)) setForm((f) => ({ ...f, fullName: "", email: "" }));
+    if (await post({ action: "add", ...form }, `נשלח ${form.upgrade ? "מייל שדרוג" : "מייל"} עם פרטי כניסה ל-${form.email}`)) setForm((f) => ({ ...f, fullName: "", email: "" }));
   };
 
   const courseTitle = (id: string) => courses.find((c) => c.id === id)?.title || "";
@@ -62,13 +64,18 @@ export default function Admin() {
           <div className="grid md:grid-cols-4 gap-3">
             <input required placeholder="שם מלא" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="border rounded-lg px-3 py-2" />
             <input required type="email" dir="ltr" placeholder="email@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="border rounded-lg px-3 py-2" />
-            <select value={form.courseId} onChange={(e) => setForm({ ...form, courseId: e.target.value })} className="border rounded-lg px-3 py-2">
+            <select value={form.courseId} onChange={(e) => setForm({ ...form, courseId: e.target.value, months: form.upgrade ? veteranMonths(e.target.value) : form.months })} className="border rounded-lg px-3 py-2">
               {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
             </select>
             <select value={form.months} onChange={(e) => setForm({ ...form, months: e.target.value })} className="border rounded-lg px-3 py-2">
-              <option value="12">גישה לשנה</option><option value="6">חצי שנה</option><option value="24">שנתיים</option><option value="120">ללא הגבלה (10 שנים)</option>
+              <option value="12">גישה לשנה</option><option value="6">חצי שנה</option><option value="24">שנתיים</option><option value="36">3 שנים</option><option value="60">5 שנים</option><option value="120">ללא הגבלה (10 שנים)</option>
             </select>
           </div>
+          <label className="mt-4 flex items-center gap-2 text-sm cursor-pointer select-none">
+            <input type="checkbox" checked={form.upgrade} className="w-4 h-4 accent-[hsl(var(--turquoise))]"
+              onChange={(e) => setForm({ ...form, upgrade: e.target.checked, months: e.target.checked ? veteranMonths(form.courseId) : "12" })} />
+            <span><b>לקוחה ותיקה</b> — שלחי מייל "שדרגנו את חוויית הצפייה" במקום "ברוכה הבאה" (הגישה נקבעת אוטומטית: 5 שנים ל-No Surgery FaceLift, 3 שנים לשאר)</span>
+          </label>
           <button disabled={busy} className="mt-4 bg-gradient-primary text-white px-6 py-2 rounded-full font-semibold hover:shadow-glow disabled:opacity-50">{busy ? "שולח..." : "הוספה ושליחת מייל"}</button>
         </form>
 
