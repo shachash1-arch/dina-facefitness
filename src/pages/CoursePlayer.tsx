@@ -1,3 +1,4 @@
+import Navigation from "@/components/Navigation";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase, api, ApiError } from "@/lib/supabase";
@@ -67,8 +68,8 @@ export default function CoursePlayer() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 flex items-center justify-center">
-        <div className="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
+        <div className="w-16 h-16 border-4 border-turquoise border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -80,12 +81,12 @@ export default function CoursePlayer() {
       error: ["משהו השתבש", "נסי לרענן את הדף. אם זה חוזר, כתבי לנו: dinafacefitness@gmail.com"],
     }[problem];
     return (
-      <div dir="rtl" className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center">
+      <div dir="rtl" className="min-h-screen bg-gradient-hero flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-elegant p-8 text-center">
           <div className="text-6xl mb-4">🔒</div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">{text[0]}</h2>
+          <h2 className="font-playfair text-2xl font-bold text-foreground mb-4">{text[0]}</h2>
           <p className="text-gray-600 mb-6">{text[1]}</p>
-          <button onClick={() => navigate("/dashboard")} className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-semibold">
+          <button onClick={() => navigate("/dashboard")} className="bg-gradient-primary hover:shadow-glow text-white px-6 py-3 rounded-lg font-semibold">
             חזרה לקורסים שלי
           </button>
         </div>
@@ -94,16 +95,17 @@ export default function CoursePlayer() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50" onContextMenu={(e) => e.preventDefault()}>
-      <header className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <button onClick={() => navigate("/dashboard")} className="text-gray-600 hover:text-gray-800 text-sm font-medium">→ חזרה לקורסים שלי</button>
-          <h1 className="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">{title}</h1>
+    <div dir="rtl" className="min-h-screen bg-gradient-hero" onContextMenu={(e) => e.preventDefault()}>
+      <Navigation />
+      <div className="bg-white/80 border-b border-border/50 mt-[72px]">
+        <div className="container mx-auto px-6 py-3 flex justify-between items-center gap-4">
+          <h1 className="font-playfair text-lg font-semibold text-foreground">{title}</h1>
+          <button onClick={() => navigate("/dashboard")} className="text-muted-foreground hover:text-foreground text-sm font-medium font-inter">→ חזרה לקורסים שלי</button>
         </div>
-      </header>
+      </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-elegant overflow-hidden">
           <div ref={frameRef} className="relative bg-black select-none" style={{ paddingTop: "56.25%" }}>
             {videoUrl && (
               <iframe src={videoUrl} title={title} loading="lazy"
@@ -119,14 +121,14 @@ export default function CoursePlayer() {
               className="absolute top-2 left-2 bg-black/50 hover:bg-black/70 text-white rounded-md px-2 py-1 text-xs">⛶ מסך מלא</button>
           </div>
           <div className="p-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">{title}</h2>
+            <h2 className="font-playfair text-2xl font-bold text-foreground mb-4">{title}</h2>
             <p className="text-gray-600 leading-relaxed">{description}</p>
           </div>
         </div>
 
-        <div className="mt-8 bg-purple-50 border border-purple-200 rounded-xl p-6">
-          <h3 className="font-semibold text-purple-900 mb-2">💡 טיפים לצפייה:</h3>
-          <ul className="text-purple-800 text-sm space-y-2">
+        <div className="mt-8 bg-soft-pink/40 border border-soft-pink-darker rounded-xl p-6">
+          <h3 className="font-semibold text-foreground mb-2">💡 טיפים לצפייה:</h3>
+          <ul className="text-foreground/80 text-sm space-y-2">
             <li>• למסך מלא לחצי על "⛶ מסך מלא" בפינת הסרטון</li>
             <li>• אפשר לעצור ולהמשיך בכל שלב</li>
             <li>• הגישה לקורס אישית ומיועדת לך בלבד, וניתן לצפות בו ממכשיר אחד בכל פעם. כניסה ממכשיר נוסף תנתק את המכשיר הקודם.</li>

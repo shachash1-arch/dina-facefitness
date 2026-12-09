@@ -1,3 +1,4 @@
+import Navigation from "@/components/Navigation";
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase, api } from "@/lib/supabase";
@@ -46,9 +47,9 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-16 h-16 border-4 border-turquoise border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="mt-4 text-gray-600">טוען...</p>
         </div>
       </div>
@@ -56,31 +57,32 @@ export default function Dashboard() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50">
-      <header className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Dina Face Fitness</h1>
-          <div className="flex items-center gap-5 text-sm font-medium">
-            {isAdmin && <Link to="/admin" className="text-purple-700 hover:text-purple-900">ניהול לקוחות</Link>}
-            <button onClick={() => setPwOpen(!pwOpen)} className="text-gray-600 hover:text-gray-800">שינוי סיסמה</button>
-            <button onClick={handleLogout} className="text-gray-600 hover:text-gray-800">התנתקות</button>
+    <div dir="rtl" className="min-h-screen bg-gradient-hero">
+      <Navigation />
+      <div className="bg-white/80 border-b border-border/50 mt-[72px]">
+        <div className="container mx-auto px-6 py-3 flex justify-between items-center gap-4">
+          <span className="font-playfair text-lg font-semibold text-foreground">האזור האישי</span>
+          <div className="flex items-center gap-5 text-sm font-medium font-inter">
+            {isAdmin && <Link to="/admin" className="text-turquoise hover:text-turquoise/80">ניהול לקוחות</Link>}
+            <button onClick={() => setPwOpen(!pwOpen)} className="text-muted-foreground hover:text-foreground">שינוי סיסמה</button>
+            <button onClick={handleLogout} className="text-muted-foreground hover:text-foreground">התנתקות</button>
           </div>
         </div>
-      </header>
+      </div>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {pwOpen && (
           <form onSubmit={changePassword} className="mb-10 bg-white rounded-2xl shadow p-6 max-w-md">
             <h3 className="font-semibold text-gray-900 mb-3">סיסמה חדשה</h3>
             <input type="password" dir="ltr" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-purple-500 mb-3" placeholder="לפחות 8 תווים" />
-            <button className="bg-purple-600 text-white px-5 py-2 rounded-lg font-semibold hover:bg-purple-700">שמירה</button>
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-turquoise mb-3" placeholder="לפחות 8 תווים" />
+            <button className="bg-gradient-primary text-white px-5 py-2 rounded-lg font-semibold hover:shadow-glow">שמירה</button>
             {pwMsg && <p className="mt-3 text-sm text-gray-700">{pwMsg}</p>}
           </form>
         )}
 
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">שלום{name ? `, ${name}` : ""} 👋</h2>
+          <h2 className="font-playfair text-3xl font-bold text-foreground mb-2">שלום{name ? `, ${name}` : ""} 👋</h2>
           <p className="text-gray-600">ברוכה הבאה לאזור האישי שלך</p>
         </div>
 
@@ -88,19 +90,19 @@ export default function Dashboard() {
         {loadError && <p className="text-red-700 mb-4">{loadError}</p>}
 
         {courses.length === 0 && !loadError ? (
-          <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
+          <div className="bg-white rounded-2xl shadow-elegant p-8 text-center">
             <div className="text-6xl mb-4">📚</div>
             <h4 className="text-xl font-semibold text-gray-900 mb-2">אין לך קורסים עדיין</h4>
             <p className="text-gray-600 mb-6">לאחר רכישת קורס, הוא יופיע כאן</p>
-            <Link to="/" className="inline-block bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-semibold">לפרטים על הקורס</Link>
+            <Link to="/" className="inline-block bg-gradient-primary hover:shadow-glow text-white px-6 py-3 rounded-lg font-semibold">לפרטים על הקורס</Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {courses.map((c) => (
-              <div key={c.id} className="bg-white rounded-2xl shadow-lg overflow-hidden">
-                <div className="bg-gradient-to-br from-purple-500 to-pink-500 h-40 flex items-center justify-center text-white text-6xl">🎬</div>
+              <div key={c.id} className="bg-white rounded-2xl shadow-elegant overflow-hidden">
+                <div className="bg-gradient-primary h-40 flex items-center justify-center text-white text-6xl">🎬</div>
                 <div className="p-6">
-                  <h4 className="text-xl font-bold text-gray-900 mb-2">{c.title}</h4>
+                  <h4 className="font-playfair text-xl font-bold text-foreground mb-2">{c.title}</h4>
                   <p className="text-gray-600 text-sm mb-2 line-clamp-2">{c.description}</p>
                   {c.expires_at && (
                     <p className={`text-xs mb-4 ${c.expired ? "text-red-600" : "text-gray-500"}`}>
@@ -108,7 +110,7 @@ export default function Dashboard() {
                     </p>
                   )}
                   <button disabled={c.expired} onClick={() => navigate(`/course/${c.id}`)}
-                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-semibold disabled:opacity-40">
+                    className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-lg font-semibold disabled:opacity-40">
                     צפייה בקורס ▶
                   </button>
                 </div>

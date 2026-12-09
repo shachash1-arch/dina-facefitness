@@ -1,3 +1,4 @@
+import Navigation from "@/components/Navigation";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/supabase";
@@ -43,16 +44,17 @@ export default function Admin() {
 
   const courseTitle = (id: string) => courses.find((c) => c.id === id)?.title || "";
 
-  if (denied) return <div dir="rtl" className="p-10 text-center">אין הרשאה לעמוד זה. <Link to="/dashboard" className="text-purple-700">חזרה</Link></div>;
+  if (denied) return <div dir="rtl" className="p-10 text-center">אין הרשאה לעמוד זה. <Link to="/dashboard" className="text-turquoise">חזרה</Link></div>;
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gray-50">
-      <header className="bg-white shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-xl font-bold text-gray-900">ניהול לקוחות</h1>
-          <Link to="/dashboard" className="text-sm text-gray-600">→ לאזור האישי</Link>
+    <div dir="rtl" className="min-h-screen bg-gradient-hero">
+      <Navigation />
+      <div className="bg-white/80 border-b border-border/50 mt-[72px]">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+          <h1 className="font-playfair text-xl font-bold text-foreground">ניהול לקוחות</h1>
+          <Link to="/dashboard" className="text-sm text-muted-foreground hover:text-foreground">→ לאזור האישי</Link>
         </div>
-      </header>
+      </div>
       <main className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         <form onSubmit={add} className="bg-white rounded-xl shadow p-6">
           <h2 className="font-semibold text-lg mb-1">הוספת לקוחה</h2>
@@ -67,7 +69,7 @@ export default function Admin() {
               <option value="12">גישה לשנה</option><option value="6">חצי שנה</option><option value="24">שנתיים</option><option value="120">ללא הגבלה (10 שנים)</option>
             </select>
           </div>
-          <button disabled={busy} className="mt-4 bg-purple-600 text-white px-6 py-2 rounded-lg font-semibold disabled:opacity-50">{busy ? "שולח..." : "הוספה ושליחת מייל"}</button>
+          <button disabled={busy} className="mt-4 bg-gradient-primary text-white px-6 py-2 rounded-lg font-semibold hover:shadow-glow disabled:opacity-50">{busy ? "שולח..." : "הוספה ושליחת מייל"}</button>
         </form>
 
         {msg && <div className="bg-white border rounded-lg px-4 py-3">{msg}</div>}
@@ -87,7 +89,7 @@ export default function Admin() {
                   <td className="p-3">{fmt(r.expires_at)}</td>
                   <td className="p-3">{fmt(r.last_login)}</td>
                   <td className="p-3 whitespace-nowrap space-x-reverse space-x-3">
-                    <button disabled={busy} className="text-purple-700 hover:underline"
+                    <button disabled={busy} className="text-turquoise hover:underline"
                       onClick={() => confirm(`לשלוח ל-${r.email} סיסמה חדשה? הסיסמה הישנה תפסיק לעבוד.`) && post({ action: "reset", email: r.email }, `נשלחה סיסמה חדשה ל-${r.email}`)}>
                       סיסמה חדשה
                     </button>
