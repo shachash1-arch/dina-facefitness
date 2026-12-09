@@ -5,6 +5,7 @@ import { supabase, api } from "@/lib/supabase";
 import { useAuthErrorHandler } from "@/lib/useCourseAuth";
 
 interface Course { id: string; title: string; description: string; expires_at: string | null; expired: boolean; }
+interface MoreCourse { id: string; title: string; description: string; sales_url: string; }
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("he-IL");
 
@@ -15,6 +16,7 @@ export default function Dashboard() {
   const [name, setName] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
+  const [more, setMore] = useState<MoreCourse[]>([]);
   const [loadError, setLoadError] = useState("");
   const [pwOpen, setPwOpen] = useState(false);
   const [pw, setPw] = useState("");
@@ -23,8 +25,8 @@ export default function Dashboard() {
   useEffect(() => {
     (async () => {
       try {
-        const r = await api<{ name: string; courses: Course[]; isAdmin: boolean }>("my-courses");
-        setName(r.name); setCourses(r.courses); setIsAdmin(r.isAdmin);
+        const r = await api<{ name: string; courses: Course[]; more?: MoreCourse[]; isAdmin: boolean }>("my-courses");
+        setName(r.name); setCourses(r.courses); setMore(r.more || []); setIsAdmin(r.isAdmin);
       } catch (e) {
         if (!(await onAuthError(e))) setLoadError("לא הצלחנו לטעון את הקורסים. נסי לרענן את הדף.");
       } finally {
@@ -120,6 +122,30 @@ export default function Dashboard() {
               </div>
             ))}
           </div>
+        )}
+        {more.length > 0 && (
+          <section className="mt-16">
+            <h3 className="font-playfair text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">קורסים נוספים</h3>
+            <p className="text-muted-foreground mb-6">רוצה להמשיך להתקדם? אלה הקורסים הנוספים שלי</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {more.map((c) => (
+                <div key={c.id} className="bg-white/80 rounded-3xl shadow-soft overflow-hidden border border-soft-pink-darker/40">
+                  <div className="bg-gradient-soft h-32 flex items-center justify-center text-5xl relative">
+                    <span aria-hidden>✨</span>
+                    <span className="absolute top-3 left-3 text-xs bg-white/90 rounded-full px-3 py-1 text-muted-foreground">🔒 עוד לא ברשותך</span>
+                  </div>
+                  <div className="p-6">
+                    <h4 className="font-playfair text-xl font-bold text-foreground mb-2">{c.title}</h4>
+                    <p className="text-muted-foreground text-sm mb-5 line-clamp-3">{c.description}</p>
+                    <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
+                      className="block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition">
+                      לפרטים ורכישה
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
       </main>
     </div>
