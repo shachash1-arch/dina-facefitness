@@ -5,7 +5,7 @@ import { supabase, api } from "@/lib/supabase";
 import { useAuthErrorHandler } from "@/lib/useCourseAuth";
 
 interface Course { id: string; title: string; description: string; expires_at: string | null; expired: boolean; }
-interface MoreCourse { id: string; title: string; description: string; sales_url: string; }
+interface MoreCourse { id: string; title: string; description: string; sales_url: string; coming_soon?: boolean; }
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("he-IL");
 
@@ -132,15 +132,19 @@ export default function Dashboard() {
                 <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
                   <div className="bg-gradient-primary h-40 flex items-center justify-center text-white text-6xl relative">
                     <span aria-hidden>🎬</span>
-                    <span className="absolute top-3 left-3 text-xs bg-white/90 rounded-full px-3 py-1 text-foreground">🔒 עוד לא ברשותך</span>
+                    <span className="absolute top-3 left-3 text-xs bg-white/90 rounded-full px-3 py-1 text-foreground">{c.coming_soon ? "⏳ בקרוב" : "🔒 עוד לא ברשותך"}</span>
                   </div>
                   <div className="p-6">
                     <h4 className="font-playfair text-xl font-bold text-foreground mb-2">{c.title}</h4>
                     <p className="text-gray-600 text-sm mb-6 line-clamp-2">{c.description}</p>
-                    <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
+                    {c.coming_soon ? (
+                      <div className="block text-center w-full bg-muted text-muted-foreground py-3 rounded-full font-semibold cursor-default">בקרוב ⏳</div>
+                    ) : (
+                      <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
                       className="block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition">
                       לרכישה 🛒
                     </a>
+                    )}
                   </div>
                 </div>
               ))}
