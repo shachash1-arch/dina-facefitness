@@ -1,9 +1,20 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  // Logged-in customers always have a way back to their course
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setLoggedIn(!!data.session));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setLoggedIn(!!session));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+  const accountLabel = loggedIn ? "👤 האזור האישי" : "כניסה ללקוחות";
+  const accountTo = loggedIn ? "/dashboard" : "/login";
 
   const openPaymentPage = () => {
     window.open(
@@ -46,6 +57,9 @@ const Navigation = () => {
             >
               תנאי שימוש ורישיון
             </a>
+            <Link to={accountTo} className={`font-inter transition-colors ${loggedIn ? "text-turquoise font-semibold hover:text-turquoise/80" : "text-foreground hover:text-turquoise"}`}>
+              {accountLabel}
+            </Link>
           </div>
 
           <button 
@@ -129,6 +143,13 @@ const Navigation = () => {
               >
                 תנאי שימוש ורישיון
               </a>
+              <Link
+                to={accountTo}
+                className={`font-inter transition-colors ${loggedIn ? "text-turquoise font-semibold" : "text-foreground hover:text-turquoise"}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {accountLabel}
+              </Link>
               <Button 
                 className="bg-gradient-primary hover:shadow-glow transition-all duration-300 font-inter w-full mt-4" 
                 onClick={() => {
