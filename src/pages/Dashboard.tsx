@@ -72,7 +72,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {pwOpen && (
           <form onSubmit={changePassword} className="mb-10 bg-white rounded-3xl shadow p-6 max-w-md">
             <h3 className="font-semibold text-gray-900 mb-3">סיסמה חדשה</h3>
@@ -102,12 +102,12 @@ export default function Dashboard() {
             <Link to="/" className="inline-block bg-gradient-primary hover:shadow-glow text-white px-6 py-3 rounded-full font-semibold">לפרטים על הקורס</Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {courses.map((c) => (
               <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
-                <div className="bg-gradient-primary h-40 flex items-center justify-center text-white text-6xl">🎬</div>
-                <div className="p-6">
-                  <h4 className="font-playfair text-xl font-bold text-foreground mb-2">{c.title}</h4>
+                <div className="bg-gradient-primary h-24 flex items-center justify-center text-white text-4xl">🎬</div>
+                <div className="p-5">
+                  <h4 className="font-playfair text-lg font-bold text-foreground mb-2">{c.title}</h4>
                   <p className="text-gray-600 text-sm mb-2 line-clamp-2">{c.description}</p>
                   {c.expires_at && (
                     <p className={`text-xs mb-4 ${c.expired ? "text-red-600" : "text-gray-500"}`}>
@@ -115,7 +115,7 @@ export default function Dashboard() {
                     </p>
                   )}
                   <button disabled={c.expired} onClick={() => navigate(`/course/${c.id}`)}
-                    className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold disabled:opacity-40">
+                    className="w-full bg-gradient-primary hover:shadow-glow text-white py-2.5 rounded-full font-semibold disabled:opacity-40">
                     צפייה בקורס ▶
                   </button>
                 </div>
@@ -124,24 +124,24 @@ export default function Dashboard() {
           </div>
         )}
         {more.length > 0 && (
-          <section className="mt-16">
+          <section className="mt-10">
             <h3 className="text-xl font-semibold text-gray-900 mb-1">קורסים נוספים</h3>
             <p className="text-muted-foreground mb-4">רוצה להמשיך להתקדם? אלה הקורסים הנוספים שלי</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {more.map((c) => (
                 <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
-                  <div className="bg-gradient-primary h-40 flex items-center justify-center text-white text-6xl relative">
+                  <div className="bg-gradient-primary h-24 flex items-center justify-center text-white text-4xl relative">
                     <span aria-hidden>🎬</span>
                     <span className="absolute top-3 left-3 text-xs bg-white/90 rounded-full px-3 py-1 text-foreground">{c.coming_soon ? "⏳ בקרוב" : "🔒 עוד לא ברשותך"}</span>
                   </div>
-                  <div className="p-6">
-                    <h4 className="font-playfair text-xl font-bold text-foreground mb-2">{c.title}</h4>
-                    <p className="text-gray-600 text-sm mb-6 line-clamp-2">{c.description}</p>
+                  <div className="p-5">
+                    <h4 className="font-playfair text-lg font-bold text-foreground mb-2">{c.title}</h4>
+                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">{c.description}</p>
                     {c.coming_soon && !c.sales_url ? (
-                      <div className="block text-center w-full bg-muted text-muted-foreground py-3 rounded-full font-semibold cursor-default">בקרוב ⏳</div>
+                      <div className="block text-center w-full bg-muted text-muted-foreground py-2.5 rounded-full font-semibold cursor-default">בקרוב ⏳</div>
                     ) : (
                       <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
-                      className="block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition">
+                      className="block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-2.5 rounded-full font-semibold transition">
                       לרכישה 🛒
                     </a>
                     )}
