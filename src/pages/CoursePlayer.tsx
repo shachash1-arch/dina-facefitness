@@ -68,7 +68,7 @@ export default function CoursePlayer() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-soft flex items-center justify-center">
         <div className="w-16 h-16 border-4 border-turquoise border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
@@ -81,12 +81,12 @@ export default function CoursePlayer() {
       error: ["משהו השתבש", "נסי לרענן את הדף. אם זה חוזר, כתבי לנו: dinafacefitness@gmail.com"],
     }[problem];
     return (
-      <div dir="rtl" className="min-h-screen bg-gradient-hero flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-elegant p-8 text-center">
+      <div dir="rtl" className="min-h-screen bg-gradient-soft flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-white rounded-3xl shadow-elegant p-8 text-center">
           <div className="text-6xl mb-4">🔒</div>
           <h2 className="font-playfair text-2xl font-bold text-foreground mb-4">{text[0]}</h2>
           <p className="text-gray-600 mb-6">{text[1]}</p>
-          <button onClick={() => navigate("/dashboard")} className="bg-gradient-primary hover:shadow-glow text-white px-6 py-3 rounded-lg font-semibold">
+          <button onClick={() => navigate("/dashboard")} className="bg-gradient-primary hover:shadow-glow text-white px-6 py-3 rounded-full font-semibold">
             חזרה לקורסים שלי
           </button>
         </div>
@@ -95,17 +95,17 @@ export default function CoursePlayer() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gradient-hero" onContextMenu={(e) => e.preventDefault()}>
+    <div dir="rtl" className="min-h-screen bg-gradient-soft" onContextMenu={(e) => e.preventDefault()}>
       <Navigation />
       <div className="bg-white/80 border-b border-border/50 mt-[72px]">
         <div className="container mx-auto px-6 py-3 flex justify-between items-center gap-4">
-          <h1 className="font-playfair text-lg font-semibold text-foreground">{title}</h1>
+          <h1 className="font-playfair text-lg font-semibold bg-gradient-primary bg-clip-text text-transparent">{title}</h1>
           <button onClick={() => navigate("/dashboard")} className="text-muted-foreground hover:text-foreground text-sm font-medium font-inter">→ חזרה לקורסים שלי</button>
         </div>
       </div>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white rounded-2xl shadow-elegant overflow-hidden">
+        <div className="bg-white rounded-3xl shadow-elegant overflow-hidden">
           <div ref={frameRef} className="relative bg-black select-none" style={{ paddingTop: "56.25%" }}>
             {videoUrl && (
               <iframe src={videoUrl} title={title} loading="lazy"

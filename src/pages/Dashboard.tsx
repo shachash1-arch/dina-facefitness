@@ -47,7 +47,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-soft flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-turquoise border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="mt-4 text-gray-600">טוען...</p>
@@ -57,7 +57,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gradient-hero">
+    <div dir="rtl" className="min-h-screen bg-gradient-soft">
       <Navigation />
       <div className="bg-white/80 border-b border-border/50 mt-[72px]">
         <div className="container mx-auto px-6 py-3 flex justify-between items-center gap-4">
@@ -72,7 +72,7 @@ export default function Dashboard() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {pwOpen && (
-          <form onSubmit={changePassword} className="mb-10 bg-white rounded-2xl shadow p-6 max-w-md">
+          <form onSubmit={changePassword} className="mb-10 bg-white rounded-3xl shadow p-6 max-w-md">
             <h3 className="font-semibold text-gray-900 mb-3">סיסמה חדשה</h3>
             <input type="password" dir="ltr" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)}
               className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-turquoise mb-3" placeholder="לפחות 8 תווים" />
@@ -82,7 +82,7 @@ export default function Dashboard() {
         )}
 
         <div className="mb-8">
-          <h2 className="font-playfair text-3xl font-bold text-foreground mb-2">שלום{name ? `, ${name}` : ""} 👋</h2>
+          <h2 className="font-playfair text-3xl md:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">שלום{name ? `, ${name}` : ""} 👋</h2>
           <p className="text-gray-600">ברוכה הבאה לאזור האישי שלך</p>
         </div>
 
@@ -90,16 +90,16 @@ export default function Dashboard() {
         {loadError && <p className="text-red-700 mb-4">{loadError}</p>}
 
         {courses.length === 0 && !loadError ? (
-          <div className="bg-white rounded-2xl shadow-elegant p-8 text-center">
+          <div className="bg-white rounded-3xl shadow-elegant p-8 text-center">
             <div className="text-6xl mb-4">📚</div>
             <h4 className="text-xl font-semibold text-gray-900 mb-2">אין לך קורסים עדיין</h4>
             <p className="text-gray-600 mb-6">לאחר רכישת קורס, הוא יופיע כאן</p>
-            <Link to="/" className="inline-block bg-gradient-primary hover:shadow-glow text-white px-6 py-3 rounded-lg font-semibold">לפרטים על הקורס</Link>
+            <Link to="/" className="inline-block bg-gradient-primary hover:shadow-glow text-white px-6 py-3 rounded-full font-semibold">לפרטים על הקורס</Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {courses.map((c) => (
-              <div key={c.id} className="bg-white rounded-2xl shadow-elegant overflow-hidden">
+              <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
                 <div className="bg-gradient-primary h-40 flex items-center justify-center text-white text-6xl">🎬</div>
                 <div className="p-6">
                   <h4 className="font-playfair text-xl font-bold text-foreground mb-2">{c.title}</h4>
@@ -110,7 +110,7 @@ export default function Dashboard() {
                     </p>
                   )}
                   <button disabled={c.expired} onClick={() => navigate(`/course/${c.id}`)}
-                    className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-lg font-semibold disabled:opacity-40">
+                    className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold disabled:opacity-40">
                     צפייה בקורס ▶
                   </button>
                 </div>

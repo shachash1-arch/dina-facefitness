@@ -30,12 +30,12 @@ export default function Login() {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gradient-hero">
+    <div dir="rtl" className="min-h-screen bg-gradient-soft">
       <Navigation />
       <div className="flex items-center justify-center p-4 pt-28 pb-16 min-h-screen">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-elegant p-8">
+      <div className="max-w-md w-full bg-white rounded-3xl shadow-elegant p-8">
         <div className="text-center mb-8">
-          <h1 className="font-playfair text-3xl font-bold text-turquoise">
+          <h1 className="font-playfair text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
             Dina Face Fitness
           </h1>
           <p className="text-gray-600 mt-2">התחברות לאזור האישי</p>
@@ -65,7 +65,7 @@ export default function Login() {
           </div>
           {error && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">{error}</div>}
           <button type="submit" disabled={loading}
-            className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-lg font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed">
+            className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed">
             {loading ? "מתחברת..." : "התחברות"}
           </button>
         </form>

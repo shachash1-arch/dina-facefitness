@@ -47,11 +47,11 @@ export default function Admin() {
   if (denied) return <div dir="rtl" className="p-10 text-center">אין הרשאה לעמוד זה. <Link to="/dashboard" className="text-turquoise">חזרה</Link></div>;
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gradient-hero">
+    <div dir="rtl" className="min-h-screen bg-gradient-soft">
       <Navigation />
       <div className="bg-white/80 border-b border-border/50 mt-[72px]">
         <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-          <h1 className="font-playfair text-xl font-bold text-foreground">ניהול לקוחות</h1>
+          <h1 className="font-playfair text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">ניהול לקוחות</h1>
           <Link to="/dashboard" className="text-sm text-muted-foreground hover:text-foreground">→ לאזור האישי</Link>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function Admin() {
               <option value="12">גישה לשנה</option><option value="6">חצי שנה</option><option value="24">שנתיים</option><option value="120">ללא הגבלה (10 שנים)</option>
             </select>
           </div>
-          <button disabled={busy} className="mt-4 bg-gradient-primary text-white px-6 py-2 rounded-lg font-semibold hover:shadow-glow disabled:opacity-50">{busy ? "שולח..." : "הוספה ושליחת מייל"}</button>
+          <button disabled={busy} className="mt-4 bg-gradient-primary text-white px-6 py-2 rounded-full font-semibold hover:shadow-glow disabled:opacity-50">{busy ? "שולח..." : "הוספה ושליחת מייל"}</button>
         </form>
 
         {msg && <div className="bg-white border rounded-lg px-4 py-3">{msg}</div>}
