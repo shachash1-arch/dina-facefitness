@@ -21,15 +21,31 @@ export default function CoursePlayer() {
   const [videoUrl, setVideoUrl] = useState("");
   const [email, setEmail] = useState("");
   const [spot, setSpot] = useState(0);
+  const [lessons, setLessons] = useState<{ id: string; title: string }[]>([]);
+  const [lessonId, setLessonId] = useState<string | null>(null);
+  const [switching, setSwitching] = useState(false);
+
+  const loadVideo = async (wanted?: string) => {
+    const q = `courseId=${encodeURIComponent(courseId || "")}${wanted ? `&lessonId=${encodeURIComponent(wanted)}` : ""}`;
+    const r = await api<{ title: string; description: string; videoUrl: string; lessons: { id: string; title: string }[]; lessonId: string | null }>(`get-video-url?${q}`);
+    setTitle(r.title); setDescription(r.description); setVideoUrl(r.videoUrl);
+    setLessons(r.lessons || []); setLessonId(r.lessonId);
+  };
+
+  const pickLesson = async (id: string) => {
+    if (id === lessonId) return;
+    setSwitching(true);
+    try { await loadVideo(id); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    catch (e) { await onAuthError(e); }
+    finally { setSwitching(false); }
+  };
 
   useEffect(() => {
     (async () => {
       try {
         const { data } = await supabase.auth.getUser();
         setEmail(data.user?.email || "");
-        const r = await api<{ title: string; description: string; videoUrl: string }>(
-          `get-video-url?courseId=${encodeURIComponent(courseId || "")}`);
-        setTitle(r.title); setDescription(r.description); setVideoUrl(r.videoUrl);
+        await loadVideo();
       } catch (e) {
         if (await onAuthError(e)) return;
         setProblem(e instanceof ApiError && (e.code === "no_access" || e.code === "expired") ? e.code : "error");
@@ -121,10 +137,34 @@ export default function CoursePlayer() {
               className="absolute top-2 left-2 bg-black/50 hover:bg-black/70 text-white rounded-md px-2 py-1 text-xs">⛶ מסך מלא</button>
           </div>
           <div className="p-8">
-            <h2 className="font-playfair text-2xl font-bold text-foreground mb-4">{title}</h2>
+            <h2 className="font-playfair text-2xl font-bold text-foreground mb-4">
+              {title}{lessons.length > 1 && lessonId ? ` · ${lessons.find((l) => l.id === lessonId)?.title || ""}` : ""}
+            </h2>
             <p className="text-gray-600 leading-relaxed">{description}</p>
           </div>
         </div>
+
+        {lessons.length > 1 && (
+          <div className="mt-8 bg-white rounded-3xl shadow-elegant p-6">
+            <h3 className="font-playfair text-xl font-bold text-foreground mb-4">שיעורי הקורס</h3>
+            <ol className="grid sm:grid-cols-2 gap-3">
+              {lessons.map((l, i) => {
+                const active = l.id === lessonId;
+                return (
+                  <li key={l.id}>
+                    <button disabled={switching} onClick={() => pickLesson(l.id)}
+                      className={`w-full text-right flex items-center gap-3 px-4 py-3 rounded-2xl border transition ${active ? "bg-gradient-primary text-white border-transparent shadow-glow" : "bg-white border-border hover:border-turquoise"}`}>
+                      <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm font-bold ${active ? "bg-white/25" : "bg-turquoise-light text-foreground"}`}>
+                        {active ? "▶" : i + 1}
+                      </span>
+                      <span className="font-medium">{l.title}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        )}
 
         <div className="mt-8 bg-soft-pink/40 border border-soft-pink-darker rounded-xl p-6">
           <h3 className="font-semibold text-foreground mb-2">💡 טיפים לצפייה:</h3>
