@@ -28,11 +28,11 @@ const Navigation = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border/50" dir="rtl">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link to="/" className="font-playfair text-2xl font-bold text-turquoise hover:text-turquoise/80 transition-colors">
+          <Link to="/" className="font-playfair text-2xl font-bold text-turquoise hover:text-turquoise/80 transition-colors whitespace-nowrap shrink-0">
             Dina Face Fitness
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap">
             <Link to="/" className="font-inter text-foreground hover:text-turquoise transition-colors">
               בית
             </Link>
@@ -58,7 +58,7 @@ const Navigation = () => {
           </div>
 
           <button 
-            className="md:hidden p-2" 
+            className="lg:hidden p-2" 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -82,7 +82,7 @@ const Navigation = () => {
           </button>
 
           <Button 
-            className="hidden md:block bg-gradient-primary hover:shadow-glow transition-all duration-300 font-inter" 
+            className="hidden lg:block shrink-0 bg-gradient-primary hover:shadow-glow transition-all duration-300 font-inter" 
             onClick={openPaymentPage}
             dir="rtl"
           >
@@ -91,7 +91,7 @@ const Navigation = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden mt-4 py-4 border-t border-border/50">
+          <div className="lg:hidden mt-4 py-4 border-t border-border/50">
             <div className="flex flex-col space-y-4">
               <Link 
                 to="/" 
