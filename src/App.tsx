@@ -14,6 +14,7 @@ import BokalMassagePage from "./pages/BokalMassagePage/BokalMassagePage"; // ←
 import Login from "./pages/Login";  // ✅ זה יעבוד גם עם .tsx
 import Dashboard from "./pages/Dashboard";
 import Admin from "./pages/Admin";
+import Footer from "./components/Footer";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/course/:courseId" element={<CoursePlayer />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <Footer />
       </HashRouter>
     </TooltipProvider>
   </QueryClientProvider>

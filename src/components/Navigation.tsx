@@ -55,7 +55,7 @@ const Navigation = () => {
               rel="noopener noreferrer"
               className="font-inter text-foreground hover:text-turquoise transition-colors"
             >
-              תנאי שימוש ורישיון
+              תקנון ותנאי שימוש
             </a>
             <Link to={accountTo} className={`font-inter transition-colors ${loggedIn ? "text-turquoise font-semibold hover:text-turquoise/80" : "text-foreground hover:text-turquoise"}`}>
               {accountLabel}
@@ -141,7 +141,7 @@ const Navigation = () => {
                 className="font-inter text-foreground hover:text-turquoise transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
-                תנאי שימוש ורישיון
+                תקנון ותנאי שימוש
               </a>
               <Link
                 to={accountTo}
