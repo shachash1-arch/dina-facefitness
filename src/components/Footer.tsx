@@ -10,13 +10,20 @@ const Footer = () => (
         <div className="col-span-2 md:col-span-1">
           <Link to="/" className="font-playfair text-xl font-bold text-turquoise">Dina Face Fitness</Link>
           <p className="text-gray-600 mt-2 leading-relaxed">אימון פנים טבעי, בלי ניתוחים ובלי מחטים.</p>
-          <a href="https://www.instagram.com/dina_facefitness/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-            className="inline-flex items-center gap-2 mt-4 text-gray-600 hover:text-turquoise transition-colors">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-            </svg>
-            <span dir="ltr">@dina_facefitness</span>
-          </a>
+          <div className="flex items-center gap-4 mt-4">
+            <a href="https://www.instagram.com/dina_facefitness/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"
+              className="text-gray-600 hover:text-turquoise transition-colors">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100079111780802" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"
+              className="text-gray-600 hover:text-turquoise transition-colors">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden>
+                <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" />
+              </svg>
+            </a>
+          </div>
         </div>
         <div>
           <h4 className="font-semibold text-gray-900 mb-3">האתר</h4>
