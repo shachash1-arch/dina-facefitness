@@ -9,7 +9,7 @@ const Footer = () => (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
         <div className="col-span-2 md:col-span-1">
           <Link to="/" className="font-playfair text-xl font-bold text-turquoise">Dina Face Fitness</Link>
-          <p className="text-gray-600 mt-2 leading-relaxed">יוגה פנים ואימון פנים טבעי, בלי ניתוחים ובלי מחטים.</p>
+          <p className="text-gray-600 mt-2 leading-relaxed">אימון פנים טבעי, בלי ניתוחים ובלי מחטים.</p>
           <a href="https://www.instagram.com/dina_facefitness/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
             className="inline-flex items-center gap-2 mt-4 text-gray-600 hover:text-turquoise transition-colors">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
