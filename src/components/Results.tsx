@@ -129,7 +129,7 @@ const Results = () => {
                           className="absolute inset-0 h-full w-full object-contain"
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).src =
-                              "/placeholder.svg";
+                              "/favicon_nocrop_512x512.png";
                           }}
                         />
                         {/* Before/After Labels */}
