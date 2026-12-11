@@ -15,6 +15,7 @@ import Login from "./pages/Login";  // ✅ זה יעבוד גם עם .tsx
 import Dashboard from "./pages/Dashboard";
 import Admin from "./pages/Admin";
 import Footer from "./components/Footer";
+import Terms from "./pages/Terms";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/bonuses" element={<MoreBonuses />} />
           <Route path="/bokal-massage" element={<BokalMassagePage />} />
           <Route path="/course/bokal" element={<Navigate to="/login" replace />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/admin" element={<Admin />} />

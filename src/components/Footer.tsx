@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 
-const TERMS = "https://dinafacefitness.com/terms.html";
 const linkCls = "text-gray-600 hover:text-turquoise transition-colors";
 
 const Footer = () => (
@@ -47,7 +46,7 @@ const Footer = () => (
           <h4 className="font-semibold text-gray-900 mb-3">מידע ותמיכה</h4>
           <ul className="space-y-2">
             <li><Link to="/dashboard" className={linkCls}>האזור האישי</Link></li>
-            <li><a href={TERMS} target="_blank" rel="noopener noreferrer" className={linkCls}>תקנון ותנאי שימוש</a></li>
+            <li><Link to="/terms" className={linkCls}>תקנון ותנאי שימוש</Link></li>
             <li><a href="mailto:dinafacefitness@gmail.com" className={linkCls}>צרי קשר</a></li>
           </ul>
         </div>

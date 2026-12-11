@@ -49,14 +49,9 @@ const Navigation = () => {
             <Link to="/bokal-massage" className="font-inter text-foreground hover:text-turquoise transition-colors">
               עיסוי בוקאלי
             </Link>
-            <a
-              href="https://dinafacefitness.com/terms.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-inter text-foreground hover:text-turquoise transition-colors"
-            >
-              תקנון ותנאי שימוש
-            </a>
+            <Link to="/terms" className="font-inter text-foreground hover:text-turquoise transition-colors">
+                תקנון ותנאי שימוש
+              </Link>
             <Link to={accountTo} className={`font-inter transition-colors ${loggedIn ? "text-turquoise font-semibold hover:text-turquoise/80" : "text-foreground hover:text-turquoise"}`}>
               {accountLabel}
             </Link>
@@ -134,15 +129,9 @@ const Navigation = () => {
               >
                 עיסוי בוקאלי
               </Link>
-              <a
-                href="https://dinafacefitness.com/terms.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-inter text-foreground hover:text-turquoise transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
+              <Link to="/terms" className="font-inter text-foreground hover:text-turquoise transition-colors" onClick={() => setIsMenuOpen(false)}>
                 תקנון ותנאי שימוש
-              </a>
+              </Link>
               <Link
                 to={accountTo}
                 className={`font-inter transition-colors ${loggedIn ? "text-turquoise font-semibold" : "text-foreground hover:text-turquoise"}`}
