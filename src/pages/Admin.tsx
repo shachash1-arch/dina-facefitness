@@ -16,7 +16,7 @@ export default function Admin() {
   const [denied, setDenied] = useState(false);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  const [form, setForm] = useState({ fullName: "", email: "", courseId: "", months: "12", upgrade: false });
+  const [form, setForm] = useState({ fullName: "", email: "", courseIds: [] as string[], months: "12", upgrade: false });
   // returning customers: No Surgery FaceLift → 5 years, other courses → 3 years
   const veteranMonths = (courseId: string) => (/facelift/i.test(courses.find((c) => c.id === courseId)?.title || "") ? "60" : "36");
 
@@ -24,7 +24,6 @@ export default function Admin() {
     try {
       const r = await api<{ customers: Row[]; courses: Course[] }>("admin-customers");
       setRows(r.customers); setCourses(r.courses);
-      setForm((f) => ({ ...f, courseId: f.courseId || r.courses[0]?.id || "" }));
     } catch (e: any) {
       if (await onAuthError(e)) return;
       if (e?.code === "not_admin") setDenied(true); else setMsg("שגיאה בטעינה: " + (e?.message || ""));
@@ -41,7 +40,13 @@ export default function Admin() {
 
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (await post({ action: "add", ...form }, `נשלח ${form.upgrade ? "מייל שדרוג" : "מייל"} עם פרטי כניסה ל-${form.email}`)) setForm((f) => ({ ...f, fullName: "", email: "" }));
+    if (form.courseIds.length === 0) { setMsg("✗ יש לסמן לפחות קורס אחד"); return; }
+    const payload = {
+      action: "add", fullName: form.fullName, email: form.email, upgrade: form.upgrade,
+      courses: form.courseIds.map((id) => ({ courseId: id, months: form.upgrade ? veteranMonths(id) : form.months })),
+    };
+    if (await post(payload, `נשלח ${form.upgrade ? "מייל שדרוג" : "מייל"} עם פרטי כניסה ל-${form.email} (${form.courseIds.length === 1 ? "קורס אחד" : form.courseIds.length + " קורסים"})`))
+      setForm((f) => ({ ...f, fullName: "", email: "", courseIds: [] }));
   };
 
   const courseTitle = (id: string) => courses.find((c) => c.id === id)?.title || "";
@@ -60,23 +65,36 @@ export default function Admin() {
       <main className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         <form onSubmit={add} className="bg-white rounded-xl shadow p-6">
           <h2 className="font-semibold text-lg mb-1">הוספת לקוחה</h2>
-          <p className="text-sm text-gray-500 mb-4">נוצר חשבון עם סיסמה אישית, והלקוחה מקבלת מייל עם פרטי הכניסה. אם הלקוחה כבר קיימת — הגישה מתחדשת ונשלחת לה סיסמה חדשה.</p>
-          <div className="grid md:grid-cols-4 gap-3">
+          <p className="text-sm text-gray-500 mb-4">נוצר חשבון עם סיסמה אישית, והלקוחה מקבלת מייל אחד עם פרטי הכניסה וכל הקורסים שסימנת. אם הלקוחה כבר קיימת — הקורסים נוספים לחשבון שלה.</p>
+          <div className="grid md:grid-cols-3 gap-3">
             <input required placeholder="שם מלא" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="border rounded-lg px-3 py-2" />
             <input required type="email" dir="ltr" placeholder="email@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="border rounded-lg px-3 py-2" />
-            <select value={form.courseId} onChange={(e) => setForm({ ...form, courseId: e.target.value, months: form.upgrade ? veteranMonths(e.target.value) : form.months })} className="border rounded-lg px-3 py-2">
-              {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
-            </select>
-            <select value={form.months} onChange={(e) => setForm({ ...form, months: e.target.value })} className="border rounded-lg px-3 py-2">
+            <select disabled={form.upgrade} value={form.months} onChange={(e) => setForm({ ...form, months: e.target.value })} className="border rounded-lg px-3 py-2">
               <option value="12">גישה לשנה</option><option value="6">חצי שנה</option><option value="24">שנתיים</option><option value="36">3 שנים</option><option value="60">5 שנים</option><option value="120">ללא הגבלה (10 שנים)</option>
             </select>
           </div>
+          <fieldset className="mt-4">
+            <legend className="text-sm font-semibold mb-2">לאילו קורסים יש לה גישה? <span className="font-normal text-gray-500">(אפשר לסמן כמה)</span></legend>
+            <div className="flex flex-wrap gap-2">
+              {courses.map((c) => {
+                const on = form.courseIds.includes(c.id);
+                return (
+                  <label key={c.id} className={`flex items-center gap-2 border rounded-full px-4 py-2 text-sm cursor-pointer select-none transition ${on ? "border-turquoise bg-turquoise/10 font-semibold" : "border-gray-300 hover:border-turquoise"}`}>
+                    <input type="checkbox" checked={on} className="w-4 h-4 accent-[hsl(var(--turquoise))]"
+                      onChange={() => setForm({ ...form, courseIds: on ? form.courseIds.filter((x) => x !== c.id) : [...form.courseIds, c.id] })} />
+                    {c.title}
+                    {form.upgrade && on && <span className="text-xs text-gray-500 font-normal">({veteranMonths(c.id) === "60" ? "5 שנים" : "3 שנים"})</span>}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
           <label className="mt-4 flex items-center gap-2 text-sm cursor-pointer select-none">
             <input type="checkbox" checked={form.upgrade} className="w-4 h-4 accent-[hsl(var(--turquoise))]"
-              onChange={(e) => setForm({ ...form, upgrade: e.target.checked, months: e.target.checked ? veteranMonths(form.courseId) : "12" })} />
+              onChange={(e) => setForm({ ...form, upgrade: e.target.checked })} />
             <span><b>לקוחה ותיקה</b> — שלחי מייל "שדרגנו את חוויית הצפייה" במקום "ברוכה הבאה" (הגישה נקבעת אוטומטית: 5 שנים ל-No Surgery FaceLift, 3 שנים לשאר)</span>
           </label>
-          <button disabled={busy} className="mt-4 bg-gradient-primary text-white px-6 py-2 rounded-full font-semibold hover:shadow-glow disabled:opacity-50">{busy ? "שולח..." : "הוספה ושליחת מייל"}</button>
+          <button disabled={busy || form.courseIds.length === 0} className="mt-4 bg-gradient-primary text-white px-6 py-2 rounded-full font-semibold hover:shadow-glow disabled:opacity-50">{busy ? "שולח..." : "הוספה ושליחת מייל"}</button>
         </form>
 
         {msg && <div className="bg-white border rounded-lg px-4 py-3">{msg}</div>}
