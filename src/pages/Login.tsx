@@ -14,6 +14,7 @@ export default function Login() {
   const [forgot, setForgot] = useState(false);
   const [fp, setFp] = useState({ fullName: "", phone: "" });
   const [fpState, setFpState] = useState<"" | "sending" | "sent" | "error">("");
+  const [fpErr, setFpErr] = useState("");
 
   const sendReset = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,8 +24,17 @@ export default function Login() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim(), fullName: fp.fullName.trim(), phone: fp.phone.trim() }),
       });
-      setFpState(r.ok ? "sent" : "error");
-    } catch { setFpState("error"); }
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { setFpState("sent"); return; }
+      const reasons: Record<string, string> = {
+        no_account: "לא נמצא חשבון עם כתובת המייל הזו. בדקי שזו הכתובת שאיתה רכשת את הקורס.",
+        mismatch: "השם או הטלפון לא תואמים לפרטים שאיתם נרשמת. בדקי את הפרטים ונסי שוב.",
+        too_soon: "כבר נשלחה סיסמה חדשה לפני כמה דקות. בדקי את המייל (גם בספאם), או נסי שוב בעוד 10 דקות.",
+        missing: "יש למלא שם מלא, אימייל תקין ומספר טלפון.",
+      };
+      setFpErr("המייל לא נשלח: " + (reasons[j.reason || j.error] || "אירעה תקלה. נסי שוב בעוד כמה דקות."));
+      setFpState("error");
+    } catch { setFpErr("המייל לא נשלח: אין חיבור לשרת. בדקי את החיבור לאינטרנט ונסי שוב."); setFpState("error"); }
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -67,7 +77,7 @@ export default function Login() {
           fpState === "sent" ? (
             <div className="text-center space-y-4">
               <div className="text-5xl">📬</div>
-              <p className="text-gray-700 leading-relaxed">אם הפרטים תואמים לפרטי הרישום, נשלחה סיסמה חדשה למייל <b dir="ltr">{email}</b>. המייל מגיע בדרך כלל תוך דקה. כדאי לבדוק גם בספאם.</p>
+              <p className="text-gray-700 leading-relaxed">נשלחה סיסמה חדשה למייל <b dir="ltr">{email}</b>. המייל מגיע בדרך כלל תוך דקה. כדאי לבדוק גם בספאם.</p>
               <button onClick={() => { setForgot(false); setFpState(""); }} className="text-turquoise font-medium">→ חזרה להתחברות</button>
             </div>
           ) : (
@@ -88,7 +98,7 @@ export default function Login() {
               <label className="block text-sm font-medium text-gray-700 mb-2">טלפון</label>
               <input required type="tel" dir="ltr" value={fp.phone} onChange={(e) => setFp({ ...fp, phone: e.target.value })} autoComplete="tel" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-turquoise focus:border-transparent outline-none transition" placeholder="050-0000000" />
             </div>
-            {fpState === "error" && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">משהו השתבש. בדקי שכל השדות מלאים ונסי שוב.</div>}
+            {fpState === "error" && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">{fpErr}</div>}
             <button type="submit" disabled={fpState === "sending"} className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition disabled:opacity-50">
               {fpState === "sending" ? "שולחת..." : "שליחת סיסמה חדשה"}
             </button>
