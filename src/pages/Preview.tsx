@@ -32,15 +32,15 @@ export default function Preview() {
           <p className="text-gray-600 max-w-xl mx-auto">10 דקות של תרגול פרקטי לאימון פנים, פתוחות בשבילך. רוצה להמשיך? כל הקורסים מחכים לך כאן למטה.</p>
         </div>
 
-        <div className="mx-auto max-w-sm mb-14">
+        <div className="mx-auto w-[220px] sm:w-[260px] mb-10">
           <div className="relative w-full rounded-3xl overflow-hidden shadow-elegant bg-black" style={{ aspectRatio: "9 / 16" }}>
             {PROMO_EMBED ? (
               <iframe src={PROMO_EMBED} title="תרגול פרקטי לאימון פנים" className="absolute inset-0 w-full h-full border-0"
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-primary text-white gap-4">
-                <img src="/dina-profile.jpg" alt="" className="w-24 h-24 rounded-full object-cover ring-4 ring-white/80" />
-                <p className="font-semibold">הסרטון יעלה בקרוב</p>
+                <img src="/dina-profile.jpg" alt="" className="w-20 h-20 rounded-full object-cover ring-4 ring-white/80" />
+                <p className="font-semibold text-sm">הסרטון יעלה בקרוב</p>
               </div>
             )}
           </div>
