@@ -4,8 +4,8 @@ import { useNavigate, Link } from "react-router-dom";
 import { supabase, api } from "@/lib/supabase";
 import { useAuthErrorHandler } from "@/lib/useCourseAuth";
 
-interface Course { id: string; title: string; description: string; expires_at: string | null; expired: boolean; coming_soon?: boolean; }
-interface MoreCourse { id: string; title: string; description: string; sales_url: string; coming_soon?: boolean; }
+interface Course { id: string; title: string; description: string; expires_at: string | null; expired: boolean; coming_soon?: boolean; image_url?: string; }
+interface MoreCourse { id: string; title: string; description: string; sales_url: string; coming_soon?: boolean; image_url?: string; }
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("he-IL");
 
@@ -105,7 +105,9 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {courses.map((c) => (
               <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
-                <div className="bg-gradient-primary h-24 flex items-center justify-center text-white text-4xl">🎬</div>
+                <div className={`bg-gradient-primary ${c.image_url ? "h-40" : "h-24"} flex items-center justify-center text-white text-4xl overflow-hidden`}>
+                  {c.image_url ? <img src={c.image_url} alt={c.title} loading="lazy" className="w-full h-full object-cover" /> : "🎬"}
+                </div>
                 <div className="p-5">
                   <h4 className="font-playfair text-lg font-bold text-foreground mb-2">{c.title}</h4>
                   <p className="text-gray-600 text-sm mb-2 line-clamp-2">{c.description}</p>
@@ -130,8 +132,8 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {more.map((c) => (
                 <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
-                  <div className="bg-gradient-primary h-24 flex items-center justify-center text-white text-4xl relative">
-                    <span aria-hidden>🎬</span>
+                  <div className={`bg-gradient-primary ${c.image_url ? "h-40" : "h-24"} flex items-center justify-center text-white text-4xl relative overflow-hidden`}>
+                    {c.image_url ? <img src={c.image_url} alt={c.title} loading="lazy" className="w-full h-full object-cover" /> : <span aria-hidden>🎬</span>}
                     <span className="absolute top-3 left-3 text-xs bg-white/90 rounded-full px-3 py-1 text-foreground">{c.coming_soon ? "⏳ בקרוב" : "🔒 עוד לא ברשותך"}</span>
                   </div>
                   <div className="p-5">
