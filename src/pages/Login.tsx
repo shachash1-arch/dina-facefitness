@@ -1,7 +1,7 @@
 import Navigation from "@/components/Navigation";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { supabase, api } from "@/lib/supabase";
+import { supabase, api, API_BASE } from "@/lib/supabase";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -11,6 +11,21 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [forgot, setForgot] = useState(false);
+  const [fp, setFp] = useState({ fullName: "", phone: "" });
+  const [fpState, setFpState] = useState<"" | "sending" | "sent" | "error">("");
+
+  const sendReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFpState("sending");
+    try {
+      const r = await fetch(`${API_BASE}/forgot-password`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), fullName: fp.fullName.trim(), phone: fp.phone.trim() }),
+      });
+      setFpState(r.ok ? "sent" : "error");
+    } catch { setFpState("error"); }
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,6 +63,39 @@ export default function Login() {
           </div>
         )}
 
+        {forgot ? (
+          fpState === "sent" ? (
+            <div className="text-center space-y-4">
+              <div className="text-5xl">📬</div>
+              <p className="text-gray-700 leading-relaxed">אם הפרטים תואמים לפרטי הרישום, נשלחה סיסמה חדשה למייל <b dir="ltr">{email}</b>. המייל מגיע בדרך כלל תוך דקה. כדאי לבדוק גם בספאם.</p>
+              <button onClick={() => { setForgot(false); setFpState(""); }} className="text-turquoise font-medium">→ חזרה להתחברות</button>
+            </div>
+          ) : (
+          <form onSubmit={sendReset} className="space-y-5">
+            <div className="text-center">
+              <h2 className="font-semibold text-lg text-gray-900">שכחת סיסמה?</h2>
+              <p className="text-sm text-gray-600 mt-1">מלאי את הפרטים כפי שנרשמת, ואם הם תואמים נשלח סיסמה חדשה למייל שלך</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">שם מלא</label>
+              <input required value={fp.fullName} onChange={(e) => setFp({ ...fp, fullName: e.target.value })} autoComplete="name" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-turquoise focus:border-transparent outline-none transition" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">אימייל</label>
+              <input required type="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-turquoise focus:border-transparent outline-none transition" placeholder="your@email.com" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">טלפון</label>
+              <input required type="tel" dir="ltr" value={fp.phone} onChange={(e) => setFp({ ...fp, phone: e.target.value })} autoComplete="tel" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-turquoise focus:border-transparent outline-none transition" placeholder="050-0000000" />
+            </div>
+            {fpState === "error" && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">משהו השתבש. בדקי שכל השדות מלאים ונסי שוב.</div>}
+            <button type="submit" disabled={fpState === "sending"} className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition disabled:opacity-50">
+              {fpState === "sending" ? "שולחת..." : "שליחת סיסמה חדשה"}
+            </button>
+            <button type="button" onClick={() => setForgot(false)} className="w-full text-sm text-gray-600 hover:text-foreground">→ חזרה להתחברות</button>
+          </form>
+          )
+        ) : (
         <form onSubmit={handleLogin} className="space-y-6">
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">אימייל</label>
@@ -68,13 +116,15 @@ export default function Login() {
             className="w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed">
             {loading ? "מתחברת..." : "התחברות"}
           </button>
+          <button type="button" onClick={() => { setForgot(true); setError(""); }} className="w-full text-sm text-turquoise hover:text-turquoise/80 font-medium">שכחתי סיסמה</button>
         </form>
+        )}
 
         <div className="mt-6 text-center text-sm text-gray-600">
           <p>את פרטי הכניסה קיבלת במייל לאחר הרכישה</p>
           <p className="mt-2">
-            שכחת סיסמה או יש בעיה?{" "}
-            <a href={"mailto:dinafacefitness@gmail.com?subject=" + encodeURIComponent("שכחתי סיסמה לאזור האישי") + "&body=" + encodeURIComponent(`שלום דינה,\nשכחתי את הסיסמה לאזור האישי באתר. אשמח לקבל סיסמה חדשה.\n\nהמייל שאיתו נרשמתי: ${email}\n\nתודה!`)}
+            יש בעיה בכניסה?{" "}
+            <a href={"mailto:dinafacefitness@gmail.com?subject=" + encodeURIComponent("בעיה בכניסה לאזור האישי") + "&body=" + encodeURIComponent(`שלום דינה,\nיש לי בעיה בכניסה לאזור האישי באתר.\n\nהמייל שאיתו נרשמתי: ${email}\n\nתודה!`)}
               className="text-turquoise hover:text-turquoise/80 font-medium">כתבי לנו</a>
           </p>
         </div>

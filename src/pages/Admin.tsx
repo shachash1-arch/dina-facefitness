@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { api } from "@/lib/supabase";
 import { useAuthErrorHandler } from "@/lib/useCourseAuth";
 
-interface Row { email: string; name: string; course_id: string; created_at: string; expires_at: string | null; last_login: string | null; }
+interface Row { email: string; name: string; course_id: string; created_at: string; expires_at: string | null; last_login: string | null; phone?: string; }
 interface Course { id: string; title: string; }
 
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("he-IL") : "—");
@@ -16,7 +16,7 @@ export default function Admin() {
   const [denied, setDenied] = useState(false);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  const [form, setForm] = useState({ fullName: "", email: "", courseIds: [] as string[], months: "12", upgrade: false });
+  const [form, setForm] = useState({ fullName: "", email: "", phone: "", courseIds: [] as string[], months: "12", upgrade: false });
   // returning customers: No Surgery FaceLift → 5 years, other courses → 3 years
   const veteranMonths = (courseId: string) => (/facelift/i.test(courses.find((c) => c.id === courseId)?.title || "") ? "60" : "36");
 
@@ -42,11 +42,11 @@ export default function Admin() {
     e.preventDefault();
     if (form.courseIds.length === 0) { setMsg("✗ יש לסמן לפחות קורס אחד"); return; }
     const payload = {
-      action: "add", fullName: form.fullName, email: form.email, upgrade: form.upgrade,
+      action: "add", fullName: form.fullName, email: form.email, phone: form.phone, upgrade: form.upgrade,
       courses: form.courseIds.map((id) => ({ courseId: id, months: form.upgrade ? veteranMonths(id) : form.months })),
     };
     if (await post(payload, `נשלח ${form.upgrade ? "מייל שדרוג" : "מייל"} עם פרטי כניסה ל-${form.email} (${form.courseIds.length === 1 ? "קורס אחד" : form.courseIds.length + " קורסים"})`))
-      setForm((f) => ({ ...f, fullName: "", email: "", courseIds: [] }));
+      setForm((f) => ({ ...f, fullName: "", email: "", phone: "", courseIds: [] }));
   };
 
   const courseTitle = (id: string) => courses.find((c) => c.id === id)?.title || "";
@@ -66,9 +66,10 @@ export default function Admin() {
         <form onSubmit={add} className="bg-white rounded-xl shadow p-6">
           <h2 className="font-semibold text-lg mb-1">הוספת לקוחה</h2>
           <p className="text-sm text-gray-500 mb-4">נוצר חשבון עם סיסמה אישית, והלקוחה מקבלת מייל אחד עם פרטי הכניסה וכל הקורסים שסימנת. אם הלקוחה כבר קיימת — הקורסים נוספים לחשבון שלה.</p>
-          <div className="grid md:grid-cols-3 gap-3">
+          <div className="grid md:grid-cols-4 gap-3">
             <input required placeholder="שם מלא" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="border rounded-lg px-3 py-2" />
             <input required type="email" dir="ltr" placeholder="email@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="border rounded-lg px-3 py-2" />
+            <input type="tel" dir="ltr" placeholder="טלפון (לאימות שכחתי סיסמה)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="border rounded-lg px-3 py-2" />
             <select disabled={form.upgrade} value={form.months} onChange={(e) => setForm({ ...form, months: e.target.value })} className="border rounded-lg px-3 py-2">
               <option value="12">גישה לשנה</option><option value="6">חצי שנה</option><option value="24">שנתיים</option><option value="36">3 שנים</option><option value="60">5 שנים</option><option value="120">ללא הגבלה (10 שנים)</option>
             </select>
@@ -108,7 +109,7 @@ export default function Admin() {
               {rows.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-gray-500">אין עדיין לקוחות</td></tr>}
               {rows.map((r) => (
                 <tr key={r.email + r.course_id} className="border-t">
-                  <td className="p-3">{r.name}</td>
+                  <td className="p-3">{r.name}{r.phone && <div className="text-xs text-gray-500" dir="ltr">{r.phone}</div>}</td>
                   <td className="p-3" dir="ltr">{r.email}</td>
                   <td className="p-3">{courseTitle(r.course_id)}</td>
                   <td className="p-3">{fmt(r.expires_at)}</td>
