@@ -102,22 +102,22 @@ export default function Dashboard() {
             <Link to="/" className="inline-block bg-gradient-primary hover:shadow-glow text-white px-6 py-3 rounded-full font-semibold">לפרטים על הקורס</Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {courses.map((c) => (
-              <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
-                <div className={`bg-gradient-primary ${c.image_url ? "h-40" : "h-24"} flex items-center justify-center text-white text-4xl overflow-hidden`}>
+              <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden flex flex-row sm:flex-col">
+                <div className={`bg-gradient-primary w-28 shrink-0 sm:w-auto ${c.image_url ? "sm:h-40" : "sm:h-24"} flex items-center justify-center text-white text-3xl sm:text-4xl overflow-hidden`}>
                   {c.image_url ? <img src={c.image_url} alt={c.title} loading="lazy" className="w-full h-full object-cover" /> : "🎬"}
                 </div>
-                <div className="p-5">
-                  <h4 className="font-playfair text-lg font-bold text-foreground mb-2">{c.title}</h4>
-                  <p className="text-gray-600 text-sm mb-2 line-clamp-2">{c.description}</p>
+                <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col">
+                  <h4 className="font-playfair text-base sm:text-lg font-bold text-foreground mb-1 sm:mb-2">{c.title}</h4>
+                  <p className="text-gray-600 text-xs sm:text-sm mb-1 sm:mb-2 line-clamp-2">{c.description}</p>
                   {c.expires_at && (
-                    <p className={`text-xs mb-4 ${c.expired ? "text-red-600" : "text-gray-500"}`}>
+                    <p className={`text-xs mb-3 sm:mb-4 ${c.expired ? "text-red-600" : "text-gray-500"}`}>
                       {c.expired ? `הגישה הסתיימה ב-${fmt(c.expires_at)}` : `גישה עד ${fmt(c.expires_at)}`}
                     </p>
                   )}
                   <button disabled={c.expired || c.coming_soon} onClick={() => navigate(`/course/${c.id}`)}
-                    className="w-full bg-gradient-primary hover:shadow-glow text-white py-2.5 rounded-full font-semibold disabled:opacity-40">
+                    className="mt-auto w-full bg-gradient-primary hover:shadow-glow text-white py-2 sm:py-2.5 text-sm sm:text-base rounded-full font-semibold disabled:opacity-40">
                     {c.coming_soon ? "הקורס יעלה בקרוב ⏳" : "צפייה בקורס ▶"}
                   </button>
                 </div>
@@ -131,19 +131,19 @@ export default function Dashboard() {
             <p className="text-muted-foreground mb-4">רוצה להמשיך להתקדם? אלה הקורסים הנוספים שלי</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {more.map((c) => (
-                <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden">
-                  <div className={`bg-gradient-primary ${c.image_url ? "h-40" : "h-24"} flex items-center justify-center text-white text-4xl relative overflow-hidden`}>
+                <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden flex flex-row sm:flex-col">
+                  <div className={`bg-gradient-primary w-28 shrink-0 sm:w-auto ${c.image_url ? "sm:h-40" : "sm:h-24"} flex items-center justify-center text-white text-3xl sm:text-4xl relative overflow-hidden`}>
                     {c.image_url ? <img src={c.image_url} alt={c.title} loading="lazy" className="w-full h-full object-cover" /> : <span aria-hidden>🎬</span>}
-                    <span className="absolute top-3 left-3 text-xs bg-white/90 rounded-full px-3 py-1 text-foreground">{c.coming_soon ? "⏳ בקרוב" : "🔒 עוד לא ברשותך"}</span>
+                    <span className="absolute bottom-2 sm:bottom-auto sm:top-3 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-3 text-[10px] sm:text-xs whitespace-nowrap bg-white/90 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 text-foreground">{c.coming_soon ? "⏳ בקרוב" : "🔒 עוד לא ברשותך"}</span>
                   </div>
-                  <div className="p-5">
-                    <h4 className="font-playfair text-lg font-bold text-foreground mb-2">{c.title}</h4>
-                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">{c.description}</p>
+                  <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col">
+                    <h4 className="font-playfair text-base sm:text-lg font-bold text-foreground mb-1 sm:mb-2">{c.title}</h4>
+                    <p className="text-gray-600 text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-2">{c.description}</p>
                     {c.coming_soon && !c.sales_url ? (
-                      <div className="block text-center w-full bg-muted text-muted-foreground py-2.5 rounded-full font-semibold cursor-default">בקרוב ⏳</div>
+                      <div className="mt-auto block text-center w-full bg-muted text-muted-foreground py-2 sm:py-2.5 text-sm sm:text-base rounded-full font-semibold cursor-default">בקרוב ⏳</div>
                     ) : (
                       <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
-                      className="block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-2.5 rounded-full font-semibold transition">
+                      className="mt-auto block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-2 sm:py-2.5 text-sm sm:text-base rounded-full font-semibold transition">
                       לרכישה 🛒
                     </a>
                     )}
