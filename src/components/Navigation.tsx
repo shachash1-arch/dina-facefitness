@@ -39,15 +39,15 @@ const Navigation = () => {
             <Link to="/bonus" className="font-inter text-foreground hover:text-turquoise transition-colors">
               בונוס מיוחד
             </Link>
-            <Link to="/faq" className="font-inter text-foreground hover:text-turquoise transition-colors">
-              שאלות ותשובות
-            </Link>
             <Link to="/bonuses" className="font-inter text-foreground hover:text-turquoise transition-colors">
               בונוסים נוספים
             </Link>
             {/* ✅ תוקן: מ- "//bokal-massage" ל- "/bokal-massage" */}
             <Link to="/bokal-massage" className="font-inter text-foreground hover:text-turquoise transition-colors">
               עיסוי בוקאלי
+            </Link>
+            <Link to="/faq" className="font-inter text-foreground hover:text-turquoise transition-colors">
+              שאלות ותשובות
             </Link>
             <Link to="/terms" className="font-inter text-foreground hover:text-turquoise transition-colors">
                 תקנון ותנאי שימוש
@@ -108,13 +108,6 @@ const Navigation = () => {
                 בונוס מיוחד
               </Link>
               <Link 
-                to="/faq" 
-                className="font-inter text-foreground hover:text-turquoise transition-colors" 
-                onClick={() => setIsMenuOpen(false)}
-              >
-                שאלות ותשובות
-              </Link>
-              <Link 
                 to="/bonuses" 
                 className="font-inter text-foreground hover:text-turquoise transition-colors" 
                 onClick={() => setIsMenuOpen(false)}
@@ -128,6 +121,13 @@ const Navigation = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 עיסוי בוקאלי
+              </Link>
+              <Link 
+                to="/faq" 
+                className="font-inter text-foreground hover:text-turquoise transition-colors" 
+                onClick={() => setIsMenuOpen(false)}
+              >
+                שאלות ותשובות
               </Link>
               <Link to="/terms" className="font-inter text-foreground hover:text-turquoise transition-colors" onClick={() => setIsMenuOpen(false)}>
                 תקנון ותנאי שימוש

@@ -29,7 +29,7 @@ export default function Preview() {
       <main className="max-w-5xl mx-auto px-4 pt-28 pb-10">
         <div className="text-center mb-8">
           <h1 className="font-playfair text-3xl md:text-4xl font-bold mb-3"><span className="bg-gradient-primary bg-clip-text text-transparent">הצצה לאזור האישי</span> <span aria-hidden>✨</span></h1>
-          <p className="text-gray-600 max-w-xl mx-auto">10 דקות של תרגול פרקטי לאימון פנים, פתוחות בשבילך. רוצה להמשיך? כל הקורסים מחכים לך כאן למטה.</p>
+          <p className="text-gray-600 max-w-xl mx-auto">10 דקות תרגול אמיתי, בדיוק כמו בקורס. תתרגלי איתי עכשיו ותרגישי את ההבדל כבר מהפעם הראשונה.</p>
         </div>
 
         <div className="mx-auto w-[220px] sm:w-[260px] mb-10">
@@ -47,7 +47,38 @@ export default function Preview() {
           <p className="text-center text-xs text-gray-500 mt-2">▶ שיעור פתוח</p>
         </div>
 
-        <h2 className="text-2xl font-semibold text-gray-900 mb-1">הקורסים</h2>
+        {/* 2. how to practise */}
+        <section className="bg-white/80 rounded-3xl shadow-soft p-6 mb-8 max-w-2xl mx-auto">
+          <h2 className="font-semibold text-lg text-gray-900 mb-3 text-center">איך לתרגל נכון</h2>
+          <ul className="grid sm:grid-cols-3 gap-3 text-sm text-gray-700">
+            <li className="flex items-start gap-2"><span className="text-xl" aria-hidden>🪞</span><span>תתרגלי מול מראה, כדי לראות שהתנועה מדויקת</span></li>
+            <li className="flex items-start gap-2"><span className="text-xl" aria-hidden>🧘‍♀️</span><span>שבי זקוף, עם כתפיים רפויות</span></li>
+            <li className="flex items-start gap-2"><span className="text-xl" aria-hidden>💧</span><span>ידיים נקיות ופנים נקיות, בלי איפור</span></li>
+          </ul>
+        </section>
+
+        {/* 3. about */}
+        <section className="flex flex-col sm:flex-row items-center gap-5 bg-white/80 rounded-3xl shadow-soft p-6 mb-8 max-w-2xl mx-auto text-center sm:text-right">
+          <img src="/dina-profile.jpg" alt="דינה" className="w-24 h-24 rounded-full object-cover ring-4 ring-turquoise/30 shrink-0" />
+          <div>
+            <h2 className="font-semibold text-lg text-gray-900 mb-1">נעים להכיר, אני דינה</h2>
+            <p className="text-sm text-gray-700 leading-relaxed">מאמנת Face Fitness שלמדה ב-FaceFitness Academy. אני בת 46, ומעולם לא עברתי טיפולים פולשניים. מה שאת רואה על הפנים שלי הוא תוצאה של אימוני פנים בלבד.</p>
+          </div>
+        </section>
+
+        {/* 4. what you get */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-12">
+          {[["✅", "גישה מיידית", "פרטי הכניסה מגיעים למייל תוך דקה"], ["📱", "מכל מכשיר", "צפייה מהטלפון או מהמחשב, בכל זמן"], ["💛", "תמיכה אישית", "אני כאן לכל שאלה"]].map(([i, t, d]) => (
+            <div key={t} className="bg-white rounded-2xl shadow-soft p-4 text-center">
+              <div className="text-2xl mb-1" aria-hidden>{i}</div>
+              <div className="font-semibold text-gray-900">{t}</div>
+              <div className="text-xs text-gray-600 mt-1">{d}</div>
+            </div>
+          ))}
+        </section>
+
+        {/* 5. courses */}
+        <h2 className="text-2xl font-semibold text-gray-900 mb-1">רוצה להמשיך? כל השיעורים מחכים לך</h2>
         <p className="text-muted-foreground mb-5">השיעורים נפתחים מיד אחרי הרכישה, ופרטי הכניסה מגיעים אלייך למייל</p>
         {failed && <p className="text-red-700">לא ניתן לטעון את רשימת הקורסים כרגע. נסי לרענן את הדף.</p>}
 
@@ -83,9 +114,10 @@ export default function Preview() {
           ))}
         </div>
 
-        <p className="text-center text-sm text-gray-600 mt-10">
-          כבר רכשת? <Link to="/login" className="text-turquoise font-medium">כניסה לאזור האישי</Link>
-        </p>
+        <div className="text-center text-sm text-gray-600 mt-10 space-y-2">
+          <p>יש לך שאלה לפני הרכישה? <a href={"mailto:dinafacefitness@gmail.com?subject=" + encodeURIComponent("שאלה לגבי הקורסים")} className="text-turquoise font-medium">כתבי לי</a> 💛</p>
+          <p>כבר רכשת? <Link to="/login" className="text-turquoise font-medium">כניסה לאזור האישי</Link></p>
+        </div>
       </main>
     </div>
   );
