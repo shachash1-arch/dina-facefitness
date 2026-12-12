@@ -19,7 +19,7 @@ export default function Preview() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "הצצה לאזור האישי | Dina Face Fitness";
+    document.title = "שיעור ניסיון חינם | Dina Face Fitness";
     fetch(`${API_BASE}/catalog`).then((r) => r.json()).then((j) => setCourses(j.courses || [])).catch(() => setFailed(true));
   }, []);
 
@@ -28,7 +28,7 @@ export default function Preview() {
       <Navigation />
       <main className="max-w-5xl mx-auto px-4 pt-28 pb-10">
         <div className="text-center mb-8">
-          <h1 className="font-playfair text-3xl md:text-4xl font-bold mb-3"><span className="bg-gradient-primary bg-clip-text text-transparent">הצצה לאזור האישי</span> <span aria-hidden>✨</span></h1>
+          <h1 className="font-playfair text-3xl md:text-4xl font-bold mb-3"><span className="bg-gradient-primary bg-clip-text text-transparent">שיעור ניסיון חינם</span> <span aria-hidden>🎁</span></h1>
           <p className="text-gray-600 max-w-xl mx-auto">10 דקות תרגול אמיתי, בדיוק כמו בקורס. תתרגלי איתי עכשיו ותרגישי את ההבדל כבר מהפעם הראשונה.</p>
         </div>
 
@@ -44,7 +44,7 @@ export default function Preview() {
               </div>
             )}
           </div>
-          <p className="text-center text-xs text-gray-500 mt-2">▶ שיעור פתוח</p>
+          <p className="text-center text-xs text-gray-500 mt-2">▶ שיעור ניסיון פתוח לכולן</p>
         </div>
 
         {/* 2. how to practise */}

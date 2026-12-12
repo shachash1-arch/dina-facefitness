@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/dina-hero-image.jpg";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   const openPaymentPage = () => {
@@ -99,6 +100,11 @@ const HeroSection = () => {
             >
               הצטרפי עכשיו לקורס No Surgery Face Lift
             </Button>
+            <div className="mt-4">
+              <Link to="/free-lesson" className="inline-flex items-center gap-2 font-inter font-semibold text-turquoise border-2 border-turquoise/60 hover:bg-turquoise/10 rounded-full px-8 py-3 transition-colors">
+                ▶ לצפייה בשיעור ניסיון חינם
+              </Link>
+            </div>
           </div>
 
           <div className="flex items-center gap-2 text-muted-foreground justify-center">

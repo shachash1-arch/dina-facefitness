@@ -36,6 +36,9 @@ const Navigation = () => {
             <Link to="/" className="font-inter text-foreground hover:text-turquoise transition-colors">
               בית
             </Link>
+            <Link to="/free-lesson" className="font-inter text-turquoise font-semibold hover:text-turquoise/80 transition-colors">
+              שיעור ניסיון חינם 🎁
+            </Link>
             <Link to="/bonus" className="font-inter text-foreground hover:text-turquoise transition-colors">
               בונוס מיוחד
             </Link>
@@ -99,6 +102,9 @@ const Navigation = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 בית
+              </Link>
+              <Link to="/free-lesson" className="font-inter text-turquoise font-semibold hover:text-turquoise/80 transition-colors" onClick={() => setIsMenuOpen(false)}>
+                שיעור ניסיון חינם 🎁
               </Link>
               <Link 
                 to="/bonus" 

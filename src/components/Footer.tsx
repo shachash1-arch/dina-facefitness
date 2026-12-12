@@ -36,6 +36,7 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold text-gray-900 mb-3">קורסים</h4>
           <ul className="space-y-2">
+            <li><Link to="/free-lesson" className="text-turquoise font-semibold hover:text-turquoise/80">שיעור ניסיון חינם 🎁</Link></li>
             <li><Link to="/" className={linkCls}>No Surgery FaceLift</Link></li>
             <li><Link to="/bokal-massage" className={linkCls}>עיסוי בוקאלי</Link></li>
             <li><a href="https://pay.grow.link/683108334ac325d569c5949fce026da4-MzA2MzQ5Mw" target="_blank" rel="noopener noreferrer" className={linkCls}>קורס קנזיו טייפ</a></li>

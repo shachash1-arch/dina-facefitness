@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { supabase, api, API_BASE } from "@/lib/supabase";
 
 export default function Login() {
@@ -132,6 +132,7 @@ export default function Login() {
 
         <div className="mt-6 text-center text-sm text-gray-600">
           <p>את פרטי הכניסה קיבלת במייל לאחר הרכישה</p>
+          <p className="mt-2">עוד לא רכשת? <Link to="/free-lesson" className="text-turquoise hover:text-turquoise/80 font-medium">צפי בשיעור ניסיון חינם 🎁</Link></p>
           <p className="mt-2">
             יש בעיה בכניסה?{" "}
             <a href={"mailto:dinafacefitness@gmail.com?subject=" + encodeURIComponent("בעיה בכניסה לאזור האישי") + "&body=" + encodeURIComponent(`שלום דינה,\nיש לי בעיה בכניסה לאזור האישי באתר.\n\nהמייל שאיתו נרשמתי: ${email}\n\nתודה!`)}
