@@ -32,7 +32,7 @@ const Navigation = () => {
             Dina Face Fitness
           </Link>
 
-          <div className="hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap">
+          <div className="hidden xl:flex items-center gap-5 2xl:gap-8 whitespace-nowrap">
             <Link to="/" className="font-inter text-foreground hover:text-turquoise transition-colors">
               בית
             </Link>
@@ -61,7 +61,7 @@ const Navigation = () => {
           </div>
 
           <button 
-            className="lg:hidden p-2" 
+            className="xl:hidden p-2" 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -85,7 +85,7 @@ const Navigation = () => {
           </button>
 
           <Button 
-            className="hidden lg:block shrink-0 bg-gradient-primary hover:shadow-glow transition-all duration-300 font-inter" 
+            className="hidden xl:block shrink-0 bg-gradient-primary hover:shadow-glow transition-all duration-300 font-inter" 
             onClick={openPaymentPage}
             dir="rtl"
           >
@@ -94,7 +94,7 @@ const Navigation = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="lg:hidden mt-4 py-4 border-t border-border/50">
+          <div className="xl:hidden mt-4 py-4 border-t border-border/50">
             <div className="flex flex-col space-y-4">
               <Link 
                 to="/" 
