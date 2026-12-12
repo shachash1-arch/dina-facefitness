@@ -28,7 +28,7 @@ export default function Preview() {
       <Navigation />
       <main className="max-w-5xl mx-auto px-4 pt-28 pb-10">
         <div className="text-center mb-8">
-          <h1 className="font-playfair text-3xl md:text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-3">הצצה לאזור האישי ✨</h1>
+          <h1 className="font-playfair text-3xl md:text-4xl font-bold mb-3"><span className="bg-gradient-primary bg-clip-text text-transparent">הצצה לאזור האישי</span> <span aria-hidden>✨</span></h1>
           <p className="text-gray-600 max-w-xl mx-auto">10 דקות של תרגול פרקטי לאימון פנים, פתוחות בשבילך. רוצה להמשיך? כל הקורסים מחכים לך כאן למטה.</p>
         </div>
 
