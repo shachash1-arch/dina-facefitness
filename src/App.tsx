@@ -34,7 +34,6 @@ const App = () => (
           <Route path="/bokal-massage" element={<BokalMassagePage />} />
           <Route path="/course/bokal" element={<Navigate to="/login" replace />} />
           <Route path="/free-lesson" element={<Preview />} />
-          <Route path="/preview" element={<Navigate to="/free-lesson" replace />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<Dashboard />} />
