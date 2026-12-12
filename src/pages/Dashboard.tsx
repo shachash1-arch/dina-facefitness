@@ -105,8 +105,8 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {courses.map((c) => (
               <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden flex flex-row sm:flex-col">
-                <div className={`bg-gradient-primary w-28 shrink-0 sm:w-auto ${c.image_url ? "sm:h-40" : "sm:h-24"} flex items-center justify-center text-white text-3xl sm:text-4xl overflow-hidden`}>
-                  {c.image_url ? <img src={c.image_url} alt={c.title} loading="lazy" className="w-full h-full object-cover" /> : "🎬"}
+                <div className={`bg-gradient-primary w-28 shrink-0 sm:w-auto sm:h-40 flex items-center justify-center text-white text-3xl sm:text-4xl overflow-hidden`}>
+                  {c.image_url ? <img src={c.image_url} alt={c.title} loading="lazy" className="w-full h-full object-cover" /> : <img src="/dina-profile.jpg" alt="דינה" loading="lazy" className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-white/80 shadow-lg" />}
                 </div>
                 <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col">
                   <h4 className="font-playfair text-base sm:text-lg font-bold text-foreground mb-1 sm:mb-2">{c.title}</h4>
@@ -132,8 +132,8 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {more.map((c) => (
                 <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden flex flex-row sm:flex-col">
-                  <div className={`bg-gradient-primary w-28 shrink-0 sm:w-auto ${c.image_url ? "sm:h-40" : "sm:h-24"} flex items-center justify-center text-white text-3xl sm:text-4xl relative overflow-hidden`}>
-                    {c.image_url ? <img src={c.image_url} alt={c.title} loading="lazy" className="w-full h-full object-cover" /> : <span aria-hidden>🎬</span>}
+                  <div className={`bg-gradient-primary w-28 shrink-0 sm:w-auto sm:h-40 flex items-center justify-center text-white text-3xl sm:text-4xl relative overflow-hidden`}>
+                    {c.image_url ? <img src={c.image_url} alt={c.title} loading="lazy" className="w-full h-full object-cover" /> : <img src="/dina-profile.jpg" alt="דינה" loading="lazy" className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover ring-4 ring-white/80 shadow-lg" />}
                     <span className="absolute bottom-2 sm:bottom-auto sm:top-3 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-3 text-[10px] sm:text-xs whitespace-nowrap bg-white/90 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 text-foreground">{c.coming_soon ? "⏳ בקרוב" : "🔒 עוד לא ברשותך"}</span>
                   </div>
                   <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col">
