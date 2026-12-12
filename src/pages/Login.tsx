@@ -74,7 +74,8 @@ export default function Login() {
           <p>את פרטי הכניסה קיבלת במייל לאחר הרכישה</p>
           <p className="mt-2">
             שכחת סיסמה או יש בעיה?{" "}
-            <a href="mailto:dinafacefitness@gmail.com" className="text-turquoise hover:text-turquoise/80 font-medium">כתבי לנו</a>
+            <a href={"mailto:dinafacefitness@gmail.com?subject=" + encodeURIComponent("שכחתי סיסמה לאזור האישי") + "&body=" + encodeURIComponent(`שלום דינה,\nשכחתי את הסיסמה לאזור האישי באתר. אשמח לקבל סיסמה חדשה.\n\nהמייל שאיתו נרשמתי: ${email}\n\nתודה!`)}
+              className="text-turquoise hover:text-turquoise/80 font-medium">כתבי לנו</a>
           </p>
         </div>
       </div>
