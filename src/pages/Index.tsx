@@ -2,13 +2,7 @@ import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import BeforeAfterCarousel from "@/components/BeforeAfterCarousel";
-import {
-  TestimonialsHighlightCarousel,
-  TestimonialsScreenshotCarousel,
-  TestimonialsQuoteCards,
-  TestimonialsPhone,
-  TestimonialsHighlightGrid,
-} from "@/components/Testimonials";
+import Testimonials from "@/components/Testimonials";
 import heroImage from "@/assets/dina-hero-image.jpg";
 import dina1 from "@/assets/home/dina-1.jpg";
 import dina2 from "@/assets/home/dina-2.jpg";
@@ -267,24 +261,16 @@ const Index = () => (
       </div>
     </section>
 
-    {/* 6b. Testimonials — PREVIEW ONLY: all layout options stacked for comparison. Keep one before launch. */}
-    {[
-      { tag: "א", name: "ההמלצה שלי – משפט מפתח + צילום אמיתי, בקרוסלה", C: TestimonialsHighlightCarousel },
-      { tag: "ב", name: "קרוסלה של צילומי המסך", C: TestimonialsScreenshotCarousel },
-      { tag: "ג", name: "כרטיסי ציטוט מעוצבים (טקסט מלא)", C: TestimonialsQuoteCards },
-      { tag: "ד", name: "מסגרת טלפון", C: TestimonialsPhone },
-      { tag: "ה", name: "משפטי מפתח עם צילום, ברשת", C: TestimonialsHighlightGrid },
-    ].map(({ tag, name, C }) => (
-      <section key={tag} className="py-16 md:py-20 bg-gradient-hero border-y-4 border-dashed border-gold/50">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto mb-10 flex flex-col items-center gap-3">
-            <span className="bg-gold text-white font-bold rounded-full px-5 py-1.5 text-sm">אפשרות {tag}: {name}</span>
-            <H2 className="text-center">מה אומרות המתאמנות שלי</H2>
-          </div>
-          <C />
+    {/* 6b. Testimonials (real screenshots in a phone frame) */}
+    <section className="py-16 md:py-24 bg-gradient-hero">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-10">
+          <Eyebrow>המלצות</Eyebrow>
+          <H2>מה אומרות המתאמנות שלי</H2>
         </div>
-      </section>
-    ))}
+        <Testimonials />
+      </div>
+    </section>
 
     {/* 7. What's inside */}
     <section className="py-16 md:py-24 bg-gradient-soft">
