@@ -15,7 +15,6 @@ import dina8 from "@/assets/home/dina-8.jpg";
 
 
 const PAY_URL = "https://pay.grow.link/f6f456002c02374a1359e1962bbbbeca-MjA1NjI4OQ";
-// TODO: confirm the current price before launch (the copy had a placeholder).
 const PRICE = "229";
 const OLD_PRICE = "279";
 
