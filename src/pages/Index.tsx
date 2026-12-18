@@ -389,7 +389,7 @@ const Index = () => (
     </section>
 
     {/* 11. Instead of wasting hours */}
-    <section className="py-16 md:py-24 bg-gradient-soft">
+    <section className="pt-16 md:pt-24 pb-10 md:pb-12 bg-gradient-soft">
       <div className="container mx-auto px-6 max-w-3xl text-center space-y-6 text-lg md:text-xl leading-relaxed">
         <H2>במקום לבזבז שעות על חיפוש תרגילים – יש לך שיטה מסודרת</H2>
         <p className="text-muted-foreground">
@@ -412,7 +412,7 @@ const Index = () => (
     </section>
 
     {/* 12. Final CTA */}
-    <section className="py-16 md:py-24">
+    <section className="pt-4 md:pt-6 pb-16 md:pb-24">
       <div className="container mx-auto px-6 max-w-3xl">
         <div className="rounded-[2.5rem] bg-white shadow-elegant border border-border/60 p-8 md:p-12 text-center">
           <H2>מוכנה להתחיל להשקיע בעצמך?</H2>
