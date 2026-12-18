@@ -322,7 +322,6 @@ const Index = () => (
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-3 space-y-5 text-lg leading-relaxed order-2 lg:order-1">
-            <Eyebrow>מי עומדת מאחורי השיטה?</Eyebrow>
             <H2>נעים להכיר, אני דינה.</H2>
             <p>התחלתי ללמוד ולחקור את עולם אימון הפנים מתוך רצון למצוא דרך טבעית ומודעת לטפח את הפנים שלי.</p>
             <p className="text-muted-foreground">
