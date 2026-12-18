@@ -1,96 +1,465 @@
+import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
-import HeroSection from "@/components/HeroSection";
-import AboutDina from "@/components/AboutDina";
-import Benefits from "@/components/Benefits";
-import Results from "@/components/Results";
-import CourseContent from "@/components/CourseContent";
-import FinalCTA from "@/components/FinalCTA";
 import SEO from "@/components/SEO";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import BeforeAfterCarousel from "@/components/BeforeAfterCarousel";
+import heroImage from "@/assets/dina-hero-image.jpg";
+import dina1 from "@/assets/home/dina-1.jpg";
+import dina2 from "@/assets/home/dina-2.jpg";
+import dina3 from "@/assets/home/dina-3.jpg";
+import dina4 from "@/assets/home/dina-4.jpg";
+import dina5 from "@/assets/home/dina-5.jpg";
+import dina6 from "@/assets/home/dina-6.jpg";
+import dina7 from "@/assets/home/dina-7.jpg";
+import dina8 from "@/assets/home/dina-8.jpg";
+import review1 from "@/assets/home/reviews/review-1.jpg";
+import review2 from "@/assets/home/reviews/review-2.jpg";
+import review3 from "@/assets/home/reviews/review-3.jpg";
+import review4 from "@/assets/home/reviews/review-4.jpg";
+import review5 from "@/assets/home/reviews/review-5.jpg";
+import review6 from "@/assets/home/reviews/review-6.jpg";
+import review7 from "@/assets/home/reviews/review-7.jpg";
+import review8 from "@/assets/home/reviews/review-8.jpg";
 
-const Index = () => {
-  const faqs = [
-    {
-      question: "האם זה מתאים גם למי שמזריקה בוטוקס או עושה טיפולים אסתטיים?",
-      answer: "בהחלט כן! התרגול מחזק את שרירי הפנים ותומך במבנה שלהם. גם אם בחרת עד היום בבוטוקס או חומרי מילוי – האימון יעזור לשמור על התוצאה לאורך זמן, להפחית את הצורך בחידוש תכוף, ולמי שרוצה – גם להפסיק להזריק לגמרי. מומלץ להתחיל לתרגל כחודש וחצי לאחר ההזרקה."
-    },
-    {
-      question: "לאיזה גיל זה מתאים?",
-      answer: "לכל גיל! נשים בשנות ה־20 משתמשות בתרגול לשימור המראה, ואילו נשים בגילאי 40, 50 ואף 60 ומעלה נהנות משיפור משמעותי – הרמה, החלקה וחיוניות."
-    },
-    {
-      question: "מתי מתחילים לראות תוצאות?",
-      answer: "זה אינדיבידואלי מאוד. אני אישית ראיתי שינוי כבר אחרי שבועיים–שלושה. כמו בחדר כושר – אי אפשר להבטיח מתי בדיוק יראו \"קוביות בבטן\", אבל התמדה מביאה תוצאות."
-    },
-    {
-      question: "כמה פעמים בשבוע צריך לבצע?",
-      answer: "מומלץ 4–5 פעמים בשבוע."
-    },
-    {
-      question: "כמה זמן לוקח כל אימון?",
-      answer: "האימון המלא נמשך כ־20 דקות. בנוסף, יש תרגילים קצרים של כמה דקות שאפשר לשלב בקלות במהלך היום – במשרד, ברכב או בבית."
-    },
-    {
-      question: "האם צריך ציוד מיוחד?",
-      answer: "לא. כל מה שצריך זה זוג ידיים, מראה וקצת סבלנות."
-    },
-    {
-      question: "האם האימון מתאים גם לגברים?",
-      answer: "בוודאי. גם גברים נהנים ממראה צעיר ומודגש יותר – קו לסת חד, עור מתוח ויציבה נכונה."
-    },
-    {
-      question: "מה קורה אם מפסיקים לתרגל?",
-      answer: "כמו בכל פעילות גופנית – אם מפסיקים לחלוטין, השרירים בהדרגה חוזרים למצבם הקודם. הבשורה הטובה: מספיק אימון קצר לשימור כדי לשמור על התוצאות לאורך שנים."
-    },
-    {
-      question: "האם יש סיכונים או תופעות לוואי?",
-      answer: "לא. כל עוד מתרגלים לפי ההדרכה – מדובר בתרגול טבעי לחלוטין, ללא כאבים וללא סיכונים. להפך – הוא אפילו משפר את זרימת הדם, בריאות העור והיציבה הכללית."
-    }
-  ];
+const reviews = [review6, review1, review2, review5, review3, review7, review4, review8];
 
+const PAY_URL = "https://pay.grow.link/f6f456002c02374a1359e1962bbbbeca-MjA1NjI4OQ";
+// TODO: confirm the current price before launch (the copy had a placeholder).
+const PRICE = "229";
+const OLD_PRICE = "279";
+
+const openPay = () => window.open(PAY_URL, "_blank", "noopener,noreferrer");
+
+const CTA = ({ label = "אני רוצה להתחיל להתאמן", className = "" }: { label?: string; className?: string }) => (
+  <button
+    onClick={openPay}
+    className={`bg-gradient-primary text-white font-bold text-lg md:text-xl px-10 py-4 rounded-full shadow-elegant hover:shadow-glow hover:scale-[1.03] transition-all ${className}`}
+  >
+    {label}
+  </button>
+);
+
+const Eyebrow = ({ children }: { children: React.ReactNode }) => (
+  <p className="text-turquoise font-semibold tracking-wide text-sm md:text-base mb-3">{children}</p>
+);
+
+const H2 = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <h2 className={`he-serif text-3xl md:text-5xl font-bold text-foreground leading-tight ${className}`}>{children}</h2>
+);
+
+const Check = ({ tone = "turquoise" }: { tone?: "turquoise" | "pink" | "gold" }) => {
+  const bg = tone === "pink" ? "bg-soft-pink-darker" : tone === "gold" ? "bg-gold" : "bg-turquoise";
   return (
-    <div className="min-h-screen bg-background">
-      <SEO title="Face Fitness – אימון פנים טבעי עם דינה שאמיס" description="קורס אימון פנים טבעי עם דינה שאמיס – תוצאות טבעיות, תרגילים מודרכים ובונוסים." />
-      <Navigation />
-      <HeroSection />
-      <AboutDina />
-      <Benefits />
-      <Results />
-      <CourseContent />
-      
-      {/* FAQ Section */}
-      <section className="py-20 px-4 bg-muted/30">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-4 text-primary">שאלות ותשובות נפוצות</h2>
-          <p className="text-xl text-muted-foreground mb-12">
-            כל מה שרצית לדעת על אימון הפנים הטבעי
-          </p>
-          
-          <div className="text-right">
-            <Accordion type="single" collapsible className="w-full space-y-4">
-              {faqs.map((faq, index) => (
-                <AccordionItem key={index} value={`item-${index}`} className="border border-border rounded-lg bg-background/50 backdrop-blur-sm">
-                  <AccordionTrigger className="px-6 py-4 text-right hover:no-underline">
-                    <span className="text-lg font-semibold text-primary">✨ {faq.question}</span>
-                  </AccordionTrigger>
-                  <AccordionContent className="px-6 pb-4">
-                    <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-        </div>
-      </section>
-      
-      <FinalCTA />
-    </div>
+    <span className={`shrink-0 mt-1 w-6 h-6 rounded-full ${bg} text-white flex items-center justify-center text-sm`}>✓</span>
   );
 };
+
+const areas = [
+  { img: dina6, title: "צוואר וקו הלסת", text: "עבודה על אזור הצוואר, קו הלסת והסנטר." },
+  { img: dina3, title: "לחיים ועצמות לחיים", text: "עבודה על שרירי מרכז הפנים." },
+  { img: dina7, title: "אזור הפה והשפתיים", text: "טכניקות ממוקדות לעבודה עם השרירים סביב הפה." },
+  { img: dina8, title: "אזור העיניים", text: "עבודה מודעת על השרירים שמסביב לעיניים." },
+  { img: dina4, title: "המצח ובין הגבות", text: "חיזוק והרפיה בהתאם לצורך." },
+  { img: dina5, title: "הכנה לימפטית ויציבה", text: "חלק בלתי נפרד מהעבודה על הפנים והצוואר." },
+];
+
+const lessons = [
+  "הכנה והפעלה של המערכת הלימפטית.",
+  "עבודה על החלק התחתון של הפנים – צוואר, לסת וסנטר.",
+  "עבודה על מרכז הפנים – לחיים, עצמות לחיים, שפתיים ואזור האף.",
+  "עבודה על החלק העליון – עיניים, מצח ובין הגבות.",
+  "יציבה, צוואר והרגלים שמשפיעים על מראה הפנים.",
+  "טכניקות מתקדמות לעבודה ממוקדת.",
+  "בונוס – גמישות אצבעות הרגליים.",
+  "בונוס – עבודה על רצפת האגן.",
+];
+
+const Index = () => (
+  <div className="home-he min-h-screen bg-background text-foreground" dir="rtl" lang="he">
+    <SEO
+      title="No Surgery Face Lift – אימון פנים טבעי עם דינה"
+      description="קורס אימון פנים דיגיטלי: 8 שיעורים ואימון מלא של 22 דקות לכל הפנים והצוואר – בדרך טבעית, ממוקדת ומסודרת."
+    />
+    <Navigation />
+
+    {/* 1. Hero */}
+    <section className="relative pt-28 md:pt-32 pb-16 md:pb-24 bg-gradient-hero overflow-hidden">
+      <div className="absolute -top-20 -left-20 w-80 h-80 bg-soft-pink/40 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-turquoise/10 rounded-full blur-3xl" />
+      <div className="container mx-auto px-6 relative">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-6xl mx-auto">
+          <div className="text-center lg:text-right space-y-6">
+            <p className="font-playfair text-3xl md:text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent" dir="ltr">
+              No Surgery Face Lift
+            </p>
+            <h1 className="he-serif text-3xl md:text-5xl font-bold leading-tight">
+              הדרך שלך להשקיע בפנים שלך – בצורה טבעית, ממוקדת ומסודרת
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+              עור שנראה חלק ורענן יותר, פנים חטובות ומודגשות יותר – בלי אימונים של שעה, בלי עשרות תרגילים ובלי לנחש מה לעשות.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center pt-2">
+              <CTA />
+              <Link
+                to="/free-lesson"
+                className="font-semibold text-turquoise border-2 border-turquoise/50 hover:bg-turquoise/10 rounded-full px-7 py-3.5 transition-colors"
+              >
+                ▶ שיעור ניסיון חינם
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-3 justify-center lg:justify-start pt-2 text-sm">
+              {["אימון של 22 דקות", "8 שיעורים דיגיטליים", "כל אזורי הפנים והצוואר"].map((t) => (
+                <span key={t} className="bg-white/80 border border-border rounded-full px-4 py-1.5 shadow-sm">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-[12rem] rounded-b-3xl bg-gradient-primary opacity-30" />
+            <img
+              src={heroImage}
+              alt="דינה – No Surgery Face Lift"
+              className="relative w-full aspect-[4/5] object-cover object-top rounded-t-[12rem] rounded-b-3xl shadow-elegant"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 2. Why I created the course */}
+    <section className="py-16 md:py-20">
+      <div className="container mx-auto px-6 max-w-3xl text-center space-y-6 text-lg md:text-xl leading-relaxed">
+        <p>
+          בדיוק בשביל זה יצרתי את קורס <span className="font-bold text-turquoise">No Surgery Face Lift</span>: כדי ללמד אותך לעבוד נכון עם שרירי הפנים, לשפר את מראה העור והפנים ולהתקדם לעבר התוצאה שאת רוצה, בלי לבזבז שעה שלמה מהיום שלך.
+        </p>
+        <p className="text-muted-foreground">
+          אחרי חמש שנים של תרגול, למידה, ניסיונות וגם לא מעט טעויות בדרך, הבנתי מה באמת עובד, מה חשוב לתרגל ואיך לבנות אימון פנים ממוקד שאפשר להתמיד בו.
+        </p>
+        <p className="text-muted-foreground">
+          את כל הידע, הניסיון והתובנות שצברתי ריכזתי במוצר דיגיטלי אחד – No Surgery Face Lift – כדי שגם את תוכלי ללמוד לעבוד נכון עם שרירי הפנים ולהתאמן בצורה מסודרת וממוקדת.
+        </p>
+      </div>
+    </section>
+
+    {/* 3. Pain points */}
+    <section className="py-16 md:py-20 bg-gradient-soft">
+      <div className="container mx-auto px-6 max-w-4xl">
+        <div className="text-center mb-10">
+          <H2>כבר ניסית אימוני פנים, אבל היה לך קשה להתמיד?</H2>
+          <p className="text-xl text-muted-foreground mt-4">אולי גם את מכירה את זה:</p>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {[
+            "רכשת קורס או צפית בסרטונים, אבל לא ידעת במה להתחיל.",
+            "מצאת את עצמך קופצת מתרגיל לתרגיל ומסרטון לסרטון.",
+            "לא תמיד ידעת אם את מבצעת את התרגילים נכון.",
+            "האימונים היו ארוכים מדי והיה קשה לפנות להם זמן.",
+            "לא הייתה לך תוכנית ברורה שאפשר פשוט לפתוח ולעקוב אחריה.",
+          ].map((t, i) => (
+            <div
+              key={t}
+              className={`bg-white rounded-2xl p-5 shadow-soft border border-border/60 flex gap-3 items-start ${i === 4 ? "sm:col-span-2 sm:max-w-md sm:mx-auto sm:w-full" : ""}`}
+            >
+              <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-soft-pink text-soft-pink-darker flex items-center justify-center text-base font-bold">?</span>
+              <p className="text-lg">{t}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-center text-xl md:text-2xl font-semibold mt-10 max-w-2xl mx-auto leading-relaxed">
+          וכשאין סדר, כשלא יודעים מה לעשות וכמה זמן זה ייקח – קשה מאוד להתמיד.
+        </p>
+      </div>
+    </section>
+
+    {/* 4. What's different */}
+    <section className="py-16 md:py-24">
+      <div className="container mx-auto px-6 max-w-5xl">
+        <div className="text-center max-w-3xl mx-auto space-y-5">
+          <Eyebrow>השיטה</Eyebrow>
+          <H2>בדיוק כאן הקורס שלי שונה</H2>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+            לא רציתי ליצור עוד אוסף של תרגילים שתצטרכי לחבר בעצמך.
+          </p>
+          <p className="text-lg md:text-xl leading-relaxed">
+            רציתי לבנות עבורך שיטה ברורה, שבה את לומדת לא רק <strong>מה</strong> לעשות, אלא גם <strong>איך</strong> ו<strong>למה</strong>.
+          </p>
+          <p className="text-lg md:text-xl font-semibold pt-2">לכן הקורס בנוי משני חלקים:</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6 mt-10">
+          <div className="rounded-3xl p-8 bg-turquoise/10 border border-turquoise/20">
+            <div className="w-12 h-12 rounded-full bg-turquoise text-white flex items-center justify-center text-2xl font-bold mb-4">1</div>
+            <h3 className="he-serif text-2xl font-bold mb-3">לימוד והבנה</h3>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              שיעורים מפורטים שבהם תלמדי להכיר את שרירי הפנים, להבין את אופן העבודה הנכון וללמוד כיצד לבצע את הטכניקות בצורה מדויקת ומודעת.
+            </p>
+          </div>
+          <div className="rounded-3xl p-8 bg-soft-pink/60 border border-soft-pink-darker/40">
+            <div className="w-12 h-12 rounded-full bg-soft-pink-darker text-white flex items-center justify-center text-2xl font-bold mb-4">2</div>
+            <h3 className="he-serif text-2xl font-bold mb-3">אימון מלא ומוכן לביצוע</h3>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              אחרי שלמדת את הטכניקות, יש לך אימון רציף ומסודר של <strong className="text-foreground">22 דקות בלבד</strong>, שבו כל התרגילים כבר מסודרים לפי הסדר.
+            </p>
+          </div>
+        </div>
+        <div className="text-center mt-10 space-y-2 text-lg md:text-xl">
+          <p className="text-muted-foreground">את לא צריכה לחפש את התרגיל הבא, להרכיב לעצמך תוכנית או לבזבז זמן על סרטונים שונים.</p>
+          <p className="font-bold text-2xl text-turquoise">פשוט פותחת את האימון ומתרגלת.</p>
+        </div>
+      </div>
+    </section>
+
+    {/* 5. 22 minutes – areas grid */}
+    <section className="py-16 md:py-24 bg-gradient-hero">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <H2>
+            22 דקות. <span className="text-turquoise">אימון אחד.</span> כל הפנים.
+          </H2>
+          <p className="text-lg md:text-xl text-muted-foreground mt-4">
+            אימון מקיף שעובר מהדקולטה והצוואר ועד לחלק העליון של הפנים. במהלך האימון נעבוד על:
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {areas.map((a) => (
+            <div key={a.title} className="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-elegant transition-shadow">
+              <img src={a.img} alt={a.title} loading="lazy" className="w-full aspect-square object-cover" />
+              <div className="p-5">
+                <h3 className="he-serif text-xl font-bold mb-1">{a.title}</h3>
+                <p className="text-muted-foreground">{a.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-center text-xl md:text-2xl font-semibold mt-12 max-w-3xl mx-auto leading-relaxed">
+          המטרה היא לא לעשות כמה שיותר תרגילים, אלא לדעת לעבוד נכון, במיקוד ובסדר הנכון.
+        </p>
+      </div>
+    </section>
+
+    {/* 6. What you can improve + before/after carousel */}
+    <section className="py-16 md:py-24">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center">
+            <H2>מה תוכלי לשפר באמצעות אימון הפנים?</H2>
+            <p className="text-lg text-muted-foreground mt-4 mb-6">באמצעות תרגול עקבי ומדויק תוכלי לעבוד על:</p>
+            <ul className="grid sm:grid-cols-2 gap-4 text-right">
+              {[
+                "שיפור מראה העור והחיוניות שלו.",
+                "מראה פנים רענן ומטופח יותר.",
+                "חיזוק ותפקוד טוב יותר של שרירי הפנים.",
+                "מראה מודגש ומוגדר יותר באזור קו הלסת והלחיים.",
+                "מודעות להרגלי מתח והחזקה מיותרת של שרירי הפנים.",
+                "שיפור השליטה שלך בשרירי הפנים – לדעת מתי להפעיל ומתי להרפות.",
+              ].map((t) => (
+                <li key={t} className="flex gap-3 items-start text-lg">
+                  <Check />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-12">
+          <BeforeAfterCarousel />
+        </div>
+        <p className="mt-10 text-center text-muted-foreground bg-muted/60 rounded-2xl px-6 py-4 max-w-3xl mx-auto">
+          <strong className="text-foreground">חשוב לי להדגיש:</strong> כל פנים שונות, והתוצאות משתנות מאישה לאישה בהתאם למבנה הפנים, למצב ההתחלתי ולעקביות בתרגול.
+        </p>
+      </div>
+    </section>
+
+    {/* 6b. Testimonials (real screenshots) */}
+    <section className="py-16 md:py-24 bg-gradient-hero">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="text-center mb-12">
+          <Eyebrow>המלצות</Eyebrow>
+          <H2>מה אומרות המתאמנות שלי</H2>
+        </div>
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
+          {reviews.map((src, i) => (
+            <div key={i} className="break-inside-avoid mb-5 bg-white rounded-3xl p-3 shadow-soft">
+              <img src={src} alt={`המלצה של מתאמנת ${i + 1}`} loading="lazy" className="w-full rounded-2xl" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* 7. What's inside */}
+    <section className="py-16 md:py-24 bg-gradient-soft">
+      <div className="container mx-auto px-6 max-w-4xl">
+        <div className="text-center mb-10">
+          <Eyebrow>תוכן הקורס</Eyebrow>
+          <H2>מה מחכה לך בתוך הקורס?</H2>
+          <p className="text-xl text-muted-foreground mt-4">8 שיעורים דיגיטליים שילוו אותך שלב אחר שלב:</p>
+        </div>
+        <ol className="grid md:grid-cols-2 gap-4">
+          {lessons.map((t, i) => (
+            <li key={t} className="bg-white rounded-2xl p-5 shadow-soft flex gap-4 items-center">
+              <span className={`shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg ${i >= 6 ? "bg-gold text-white" : "bg-turquoise/15 text-turquoise"}`}>
+                {i + 1}
+              </span>
+              <span className="text-lg">{t}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8 rounded-3xl bg-gradient-primary text-white p-6 md:p-8 text-center shadow-elegant">
+          <p className="text-xl md:text-2xl font-semibold leading-relaxed">
+            בנוסף, תקבלי אימון מלא ורציף של 22 דקות, שמחבר את כל העבודה לתוכנית אחת ברורה.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {/* 8. Imagine */}
+    <section className="py-16 md:py-24">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-2">
+            <img src={dina2} alt="דינה מתרגלת" loading="lazy" className="w-full max-w-sm mx-auto aspect-square object-cover rounded-[2.5rem] shadow-elegant" />
+          </div>
+          <div className="lg:col-span-3 space-y-5 text-lg md:text-xl leading-relaxed">
+            <H2>תדמייני איך זה יכול להרגיש…</H2>
+            <p>תדמייני שאת מסתכלת במראה ורואה פנים שנראות רעננות, חיוניות ומטופחות יותר.</p>
+            <p>תדמייני שאת מרגישה בטוחה יותר בעור שלך, אוהבת את מה שאת רואה ולא מחפשת כל הזמן מה לשנות או להסתיר.</p>
+            <p>תדמייני שאת יודעת בדיוק איך לעבוד עם שרירי הפנים שלך – בלי לנחש, בלי לחפש תרגילים בכל פעם מחדש ובלי להקדיש שעות מול המסך.</p>
+            <p className="text-turquoise font-semibold">רק 22 דקות שבהן את עוצרת הכול, משקיעה בעצמך ועושה משהו טוב בשביל הפנים שלך.</p>
+            <p className="font-bold">והכי חשוב? יש לך תוכנית ברורה שאת יודעת איך לבצע ויכולה לשלב בשגרה שלך.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 9. About Dina */}
+    <section className="py-16 md:py-24 bg-gradient-hero">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-3 space-y-5 text-lg leading-relaxed order-2 lg:order-1">
+            <Eyebrow>מי עומדת מאחורי השיטה?</Eyebrow>
+            <H2>נעים להכיר, אני דינה.</H2>
+            <p>התחלתי ללמוד ולחקור את עולם אימון הפנים מתוך רצון למצוא דרך טבעית ומודעת לטפח את הפנים שלי.</p>
+            <p className="text-muted-foreground">
+              במשך חמש שנים תרגלתי, למדתי, התנסיתי, בדקתי וגם טעיתי. עם הזמן הבנתי שלא צריך עשרות תרגילים או אימונים ארוכים כדי לעבוד בצורה ממוקדת – צריך להבין את הפנים, להכיר את השרירים ולדעת איך לעבוד איתם.
+            </p>
+            <p>היום אני מלמדת נשים לעבוד עם שרירי הפנים בצורה מודעת, מקצועית וטבעית.</p>
+            <p className="inline-flex items-center gap-2 bg-white rounded-full px-5 py-2 shadow-soft font-semibold">
+              🎓 מדריכה בוגרת מוסמכת Face Fitness Academy
+            </p>
+            <p className="text-muted-foreground">את כל מה שלמדתי וצברתי בדרך הכנסתי לקורס הזה, כדי שגם את תוכלי ליהנות מתהליך לימוד ותרגול מסודר.</p>
+          </div>
+          <div className="lg:col-span-2 order-1 lg:order-2">
+            <img src={dina1} alt="דינה" loading="lazy" className="w-full max-w-sm mx-auto aspect-square object-cover rounded-full shadow-elegant ring-8 ring-white" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 10. Who it's for */}
+    <section className="py-16 md:py-24">
+      <div className="container mx-auto px-6 max-w-6xl">
+        <div className="text-center mb-12">
+          <H2>למי הקורס מתאים – ולמי פחות?</H2>
+        </div>
+        <div className="grid lg:grid-cols-2 gap-6">
+          <div className="rounded-3xl p-8 border-2 border-turquoise/30 bg-turquoise/5">
+            <h3 className="he-serif text-2xl font-bold mb-6 text-turquoise">הקורס מתאים לך אם:</h3>
+            <ul className="space-y-4">
+              {[
+                "את רוצה לשפר את מראה הפנים והעור בדרך טבעית.",
+                "את רוצה ללמוד לעבוד נכון עם שרירי הפנים – גם לחזק וגם להרפות.",
+                "את מעוניינת במראה פנים רענן, חיוני ומטופח יותר.",
+                "את מחפשת שגרת אימון מסודרת וממוקדת שאפשר לשלב בחיי היומיום.",
+                "את רוצה להתחיל להכיר את עולם אימון הפנים. הקורס יכול להתאים מגיל 16 ומעלה.",
+              ].map((t) => (
+                <li key={t} className="flex gap-3 items-start text-lg">
+                  <Check />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-3xl p-8 border-2 border-gold/40 bg-gold/5">
+            <h3 className="he-serif text-2xl font-bold mb-6 text-[hsl(40_60%_38%)]">מתי כדאי להמתין או לקבל אישור רפואי לפני שמתחילים?</h3>
+            <ul className="space-y-4">
+              {[
+                "אם יש לך פצעים מוגלתיים, דלקת או זיהום פעיל באזור הפנים – מומלץ להמתין ולקבל הנחיה מרופא עור.",
+                "אם יש לך רוזציאה פעילה או התלקחות משמעותית – חשוב להתייעץ עם רופא עור לפני תרגול הכולל מגע או עיסוי.",
+                "אם יש לך הרפס פעיל – יש להמתין עד להחלמה מלאה.",
+                "אם את מתמודדת עם מחלה הורמונלית או מצב רפואי שמשפיע על העור – מומלץ להתייעץ עם הרופא המטפל ולוודא שהאימון מתאים למצבך.",
+              ].map((t) => (
+                <li key={t} className="flex gap-3 items-start text-lg">
+                  <span className="shrink-0 mt-1 w-6 h-6 rounded-full bg-gold text-white flex items-center justify-center text-sm font-bold">!</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-8 text-center text-muted-foreground max-w-3xl mx-auto">
+          הקורס הוא תוכנית אימון וטיפוח ואינו תחליף לייעוץ או לטיפול רפואי. במקרה של ספק, חשוב לקבל אישור רפואי לפני תחילת התרגול.
+        </p>
+      </div>
+    </section>
+
+    {/* 11. Instead of wasting hours */}
+    <section className="py-16 md:py-24 bg-gradient-soft">
+      <div className="container mx-auto px-6 max-w-3xl text-center space-y-6 text-lg md:text-xl leading-relaxed">
+        <H2>במקום לבזבז שעות על חיפוש תרגילים – יש לך שיטה מסודרת</H2>
+        <p className="text-muted-foreground">
+          במקום לקפוץ מסרטון לסרטון, לנסות תרגילים אקראיים ולתהות אם את בכלל עושה אותם נכון, יש לך תוכנית ברורה שמובילה אותך שלב אחר שלב.
+        </p>
+        <p>את יודעת בדיוק מה לעשות, באיזה סדר ואיך לבצע כל תרגיל.</p>
+        <p className="text-muted-foreground">
+          במקום להקדיש שעה שלמה לאימון ולחפש בכל פעם מה לתרגל, את מקבלת אימון פנים ממוקד של 22 דקות, שמכסה את כל אזורי הפנים והצוואר.
+        </p>
+        <p>כל הידע, ההסברים והתרגול כבר מחכים לך במקום אחד.</p>
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          {["פחות חיפוש", "פחות ניחושים", "יותר מיקוד"].map((t, i) => (
+            <span key={t} className={`rounded-full px-6 py-2 font-bold ${i === 2 ? "bg-turquoise text-white" : "bg-white text-foreground shadow-soft"}`}>
+              {t}
+            </span>
+          ))}
+        </div>
+        <p className="font-semibold pt-2">עכשיו נשאר לך רק לפנות לעצמך 22 דקות ולהתחיל להשקיע בעצמך.</p>
+      </div>
+    </section>
+
+    {/* 12. Final CTA */}
+    <section className="py-16 md:py-24">
+      <div className="container mx-auto px-6 max-w-3xl">
+        <div className="rounded-[2.5rem] bg-white shadow-elegant border border-border/60 p-8 md:p-12 text-center">
+          <H2>מוכנה להתחיל להשקיע בעצמך?</H2>
+          <p className="text-xl text-muted-foreground mt-4 mb-8">כל מה שאת צריכה כדי להתחיל נמצא במקום אחד:</p>
+          <ul className="space-y-3 text-lg text-right max-w-md mx-auto mb-10">
+            {[
+              "8 שיעורים דיגיטליים.",
+              "אימון פנים מלא של 22 דקות.",
+              "הסברים והדגמות מפורטות.",
+              "עבודה על כל אזורי הפנים והצוואר.",
+              "טכניקות מתקדמות ובונוסים.",
+            ].map((t) => (
+              <li key={t} className="flex gap-3 items-start">
+                <Check />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-lg text-muted-foreground">ההשקעה שלך בקורס No Surgery Face Lift:</p>
+          <p className="my-3">
+            <span className="text-5xl font-extrabold text-turquoise">{PRICE} ₪</span>
+            <span className="text-2xl text-muted-foreground line-through mr-3">{OLD_PRICE} ₪</span>
+          </p>
+          <CTA className="mt-4 w-full sm:w-auto" />
+          <div className="mt-10 space-y-2 text-lg">
+            <p>אל תחכי לרגע שבו יהיה לך יותר זמן.</p>
+            <p className="font-semibold">תתחילי עם 22 דקות שאת מקדישה לעצמך.</p>
+            <p className="text-turquoise font-bold pt-3">פחות תרגילים, יותר מיקוד. יותר הבנה, יותר מודעות, יותר השקעה בעצמך</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+);
 
 export default Index;
