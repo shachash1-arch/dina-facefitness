@@ -2,6 +2,13 @@ import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import BeforeAfterCarousel from "@/components/BeforeAfterCarousel";
+import {
+  TestimonialsHighlightCarousel,
+  TestimonialsScreenshotCarousel,
+  TestimonialsQuoteCards,
+  TestimonialsPhone,
+  TestimonialsHighlightGrid,
+} from "@/components/Testimonials";
 import heroImage from "@/assets/dina-hero-image.jpg";
 import dina1 from "@/assets/home/dina-1.jpg";
 import dina2 from "@/assets/home/dina-2.jpg";
@@ -11,16 +18,7 @@ import dina5 from "@/assets/home/dina-5.jpg";
 import dina6 from "@/assets/home/dina-6.jpg";
 import dina7 from "@/assets/home/dina-7.jpg";
 import dina8 from "@/assets/home/dina-8.jpg";
-import review1 from "@/assets/home/reviews/review-1.jpg";
-import review2 from "@/assets/home/reviews/review-2.jpg";
-import review3 from "@/assets/home/reviews/review-3.jpg";
-import review4 from "@/assets/home/reviews/review-4.jpg";
-import review5 from "@/assets/home/reviews/review-5.jpg";
-import review6 from "@/assets/home/reviews/review-6.jpg";
-import review7 from "@/assets/home/reviews/review-7.jpg";
-import review8 from "@/assets/home/reviews/review-8.jpg";
 
-const reviews = [review6, review1, review2, review5, review3, review7, review4, review8];
 
 const PAY_URL = "https://pay.grow.link/f6f456002c02374a1359e1962bbbbeca-MjA1NjI4OQ";
 // TODO: confirm the current price before launch (the copy had a placeholder).
@@ -269,22 +267,24 @@ const Index = () => (
       </div>
     </section>
 
-    {/* 6b. Testimonials (real screenshots) */}
-    <section className="py-16 md:py-24 bg-gradient-hero">
-      <div className="container mx-auto px-6 max-w-6xl">
-        <div className="text-center mb-12">
-          <Eyebrow>המלצות</Eyebrow>
-          <H2>מה אומרות המתאמנות שלי</H2>
+    {/* 6b. Testimonials — PREVIEW ONLY: all layout options stacked for comparison. Keep one before launch. */}
+    {[
+      { tag: "א", name: "ההמלצה שלי – משפט מפתח + צילום אמיתי, בקרוסלה", C: TestimonialsHighlightCarousel },
+      { tag: "ב", name: "קרוסלה של צילומי המסך", C: TestimonialsScreenshotCarousel },
+      { tag: "ג", name: "כרטיסי ציטוט מעוצבים (טקסט מלא)", C: TestimonialsQuoteCards },
+      { tag: "ד", name: "מסגרת טלפון", C: TestimonialsPhone },
+      { tag: "ה", name: "משפטי מפתח עם צילום, ברשת", C: TestimonialsHighlightGrid },
+    ].map(({ tag, name, C }) => (
+      <section key={tag} className="py-16 md:py-20 bg-gradient-hero border-y-4 border-dashed border-gold/50">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto mb-10 flex flex-col items-center gap-3">
+            <span className="bg-gold text-white font-bold rounded-full px-5 py-1.5 text-sm">אפשרות {tag}: {name}</span>
+            <H2 className="text-center">מה אומרות המתאמנות שלי</H2>
+          </div>
+          <C />
         </div>
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
-          {reviews.map((src, i) => (
-            <div key={i} className="break-inside-avoid mb-5 bg-white rounded-3xl p-3 shadow-soft">
-              <img src={src} alt={`המלצה של מתאמנת ${i + 1}`} loading="lazy" className="w-full rounded-2xl" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
+    ))}
 
     {/* 7. What's inside */}
     <section className="py-16 md:py-24 bg-gradient-soft">
