@@ -74,7 +74,7 @@ const Index = () => (
     <Navigation />
 
     {/* 1. Hero */}
-    <section className="relative pt-28 md:pt-32 pb-16 md:pb-24 bg-gradient-hero overflow-hidden">
+    <section className="relative pt-28 md:pt-32 pb-12 md:pb-16 bg-gradient-hero overflow-hidden">
       <div className="absolute -top-20 -left-20 w-80 h-80 bg-soft-pink/40 rounded-full blur-3xl" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-turquoise/10 rounded-full blur-3xl" />
       <div className="container mx-auto px-6 relative">
@@ -119,7 +119,7 @@ const Index = () => (
     </section>
 
     {/* 2. Why I created the course */}
-    <section className="py-16 md:py-20">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 max-w-3xl text-center space-y-6 text-lg md:text-xl leading-relaxed">
         <p>
           בדיוק בשביל זה יצרתי את קורס <span className="font-bold text-turquoise">No Surgery Face Lift</span>: כדי ללמד אותך לעבוד נכון עם שרירי הפנים, לשפר את מראה העור והפנים ולהתקדם לעבר התוצאה שאת רוצה, בלי לבזבז שעה שלמה מהיום שלך.
@@ -134,7 +134,7 @@ const Index = () => (
     </section>
 
     {/* 3. Pain points */}
-    <section className="py-16 md:py-20 bg-gradient-soft">
+    <section className="py-12 md:py-16 bg-gradient-soft">
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="text-center mb-10">
           <H2>כבר ניסית אימוני פנים, אבל היה לך קשה להתמיד?</H2>
@@ -164,7 +164,7 @@ const Index = () => (
     </section>
 
     {/* 4. What's different */}
-    <section className="py-16 md:py-24">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 max-w-5xl">
         <div className="text-center max-w-3xl mx-auto space-y-5">
           <Eyebrow>השיטה</Eyebrow>
@@ -201,7 +201,7 @@ const Index = () => (
     </section>
 
     {/* 5. 22 minutes – areas grid */}
-    <section className="py-16 md:py-24 bg-gradient-hero">
+    <section className="py-12 md:py-16 bg-gradient-hero">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <H2>
@@ -229,7 +229,7 @@ const Index = () => (
     </section>
 
     {/* 6. What you can improve + before/after carousel */}
-    <section className="py-16 md:py-24">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="max-w-3xl mx-auto">
           <div className="text-center">
@@ -262,7 +262,7 @@ const Index = () => (
     </section>
 
     {/* 6b. Testimonials (real screenshots in a phone frame) */}
-    <section className="py-16 md:py-24 bg-gradient-hero">
+    <section className="py-12 md:py-16 bg-gradient-hero">
       <div className="container mx-auto px-6">
         <div className="text-center mb-10">
           <Eyebrow>המלצות</Eyebrow>
@@ -273,7 +273,7 @@ const Index = () => (
     </section>
 
     {/* 7. What's inside */}
-    <section className="py-16 md:py-24 bg-gradient-soft">
+    <section className="py-12 md:py-16 bg-gradient-soft">
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="text-center mb-10">
           <Eyebrow>תוכן הקורס</Eyebrow>
@@ -299,7 +299,7 @@ const Index = () => (
     </section>
 
     {/* 8. Imagine */}
-    <section className="py-16 md:py-24">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-2">
@@ -318,7 +318,7 @@ const Index = () => (
     </section>
 
     {/* 9. About Dina */}
-    <section className="py-16 md:py-24 bg-gradient-hero">
+    <section className="py-12 md:py-16 bg-gradient-hero">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-3 space-y-5 text-lg leading-relaxed order-2 lg:order-1">
@@ -341,7 +341,7 @@ const Index = () => (
     </section>
 
     {/* 10. Who it's for */}
-    <section className="py-16 md:py-24">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="text-center mb-12">
           <H2>למי הקורס מתאים – ולמי פחות?</H2>
@@ -389,7 +389,7 @@ const Index = () => (
     </section>
 
     {/* 11. Instead of wasting hours */}
-    <section className="pt-16 md:pt-24 pb-10 md:pb-12 bg-gradient-soft">
+    <section className="pt-12 md:pt-16 pb-10 md:pb-12 bg-gradient-soft">
       <div className="container mx-auto px-6 max-w-3xl text-center space-y-6 text-lg md:text-xl leading-relaxed">
         <H2>במקום לבזבז שעות על חיפוש תרגילים – יש לך שיטה מסודרת</H2>
         <p className="text-muted-foreground">
@@ -412,7 +412,7 @@ const Index = () => (
     </section>
 
     {/* 12. Final CTA */}
-    <section className="pt-4 md:pt-6 pb-16 md:pb-24">
+    <section className="pt-4 md:pt-6 pb-4 md:pb-6">
       <div className="container mx-auto px-6 max-w-3xl">
         <div className="rounded-[2.5rem] bg-white shadow-elegant border border-border/60 p-8 md:p-12 text-center">
           <H2>מוכנה להתחיל להשקיע בעצמך?</H2>
