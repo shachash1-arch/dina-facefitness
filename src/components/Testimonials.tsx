@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import review1 from "@/assets/home/reviews/review-1.jpg";
 import review2 from "@/assets/home/reviews/review-2.jpg";
 import review3 from "@/assets/home/reviews/review-3.jpg";
@@ -30,8 +31,8 @@ const Testimonials = () => {
   return (
     <div>
       <div className="flex items-center justify-center gap-2 md:gap-10">
-        <button onClick={() => goTo(i - 1)} className="w-11 h-11 rounded-full bg-white shadow-soft text-xl shrink-0" aria-label="ההמלצה הקודמת">
-          →
+        <button onClick={() => goTo(i - 1)} className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-turquoise text-white shadow-elegant hover:bg-turquoise/85 hover:scale-105 transition flex items-center justify-center shrink-0" aria-label="ההמלצה הקודמת">
+          <ArrowRight className="w-6 h-6" />
         </button>
         <div
           className="relative w-[240px] sm:w-[280px] md:w-[320px] h-[490px] sm:h-[570px] md:h-[640px] rounded-[3rem] bg-neutral-900 p-3 shadow-2xl shrink-0"
@@ -56,8 +57,8 @@ const Testimonials = () => {
             ))}
           </div>
         </div>
-        <button onClick={() => goTo(i + 1)} className="w-11 h-11 rounded-full bg-white shadow-soft text-xl shrink-0" aria-label="ההמלצה הבאה">
-          ←
+        <button onClick={() => goTo(i + 1)} className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-turquoise text-white shadow-elegant hover:bg-turquoise/85 hover:scale-105 transition flex items-center justify-center shrink-0" aria-label="ההמלצה הבאה">
+          <ArrowLeft className="w-6 h-6" />
         </button>
       </div>
       <div className="flex justify-center gap-2 mt-6">
