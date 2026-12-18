@@ -39,7 +39,7 @@ const BeforeAfterCarousel = () => {
         dir="rtl"
         setApi={setApi}
         opts={{ align: "start", loop: true, containScroll: "keepSnaps", slidesToScroll: 1, direction: "rtl" }}
-        className="w-full mx-auto pb-6"
+        className="w-full mx-auto pb-2"
       >
         <CarouselContent className="-ml-0">
           {images.map((src, index) => (
@@ -61,12 +61,14 @@ const BeforeAfterCarousel = () => {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="top-auto bottom-4 left-4 right-auto translate-x-0" />
-        <CarouselNext className="top-auto bottom-4 right-4 left-auto translate-x-0" />
+        <div className="flex items-center justify-center gap-6 mt-4">
+          <CarouselNext className="static translate-x-0 translate-y-0 h-12 w-12 bg-white shadow-soft [&_svg]:h-6 [&_svg]:w-6" />
+          <span className="text-muted-foreground min-w-[3.5rem] text-center" dir="ltr">
+            {current} / {images.length}
+          </span>
+          <CarouselPrevious className="static translate-x-0 translate-y-0 h-12 w-12 bg-white shadow-soft [&_svg]:h-6 [&_svg]:w-6" />
+        </div>
       </Carousel>
-      <p className="text-center text-sm text-muted-foreground mt-1">
-        {current} / {images.length}
-      </p>
     </div>
   );
 };
