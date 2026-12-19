@@ -131,4 +131,5 @@ All colors MUST be HSL.
 
 /* New homepage: Hebrew typography (scoped so other pages are unchanged) */
 .home-he { font-family: 'Assistant', 'Inter', sans-serif; }
+.home-he p, .home-he li { font-weight: 500; }
 .home-he .he-serif { font-family: 'Frank Ruhl Libre', 'Playfair Display', serif; }
