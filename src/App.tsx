@@ -6,10 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
-import Bonus from "./pages/Bonus";
 import FAQ from "./pages/FAQ";
 import NotFound from "./pages/NotFound";
-import MoreBonuses from "./pages/MoreBonuses";
+import Kinesio from "./pages/Kinesio";
 import BokalMassagePage from "./pages/BokalMassagePage/BokalMassagePage"; // ← שורה חשובה
 import Login from "./pages/Login";  // ✅ זה יעבוד גם עם .tsx
 import Dashboard from "./pages/Dashboard";
@@ -28,9 +27,10 @@ const App = () => (
       <HashRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/bonus" element={<Bonus />} />
+          <Route path="/bonus" element={<Navigate to="/" replace />} />
           <Route path="/faq" element={<FAQ />} />
-          <Route path="/bonuses" element={<MoreBonuses />} />
+          <Route path="/bonuses" element={<Navigate to="/" replace />} />
+          <Route path="/kinesio" element={<Kinesio />} />
           <Route path="/bokal-massage" element={<BokalMassagePage />} />
           <Route path="/course/bokal" element={<Navigate to="/login" replace />} />
           <Route path="/free-lesson" element={<Preview />} />

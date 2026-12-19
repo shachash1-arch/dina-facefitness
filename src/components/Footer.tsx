@@ -38,8 +38,6 @@ const Footer = () => {
             <p style={head}>האתר</p>
             <p style={col}>
               <Link to="/" style={linkStyle}>בית</Link><br />
-              <Link to="/bonus" style={linkStyle}>בונוס מיוחד</Link><br />
-              <Link to="/bonuses" style={linkStyle}>בונוסים נוספים</Link><br />
               <Link to="/faq" style={linkStyle}>שאלות ותשובות</Link>
             </p>
           </div>
@@ -48,8 +46,8 @@ const Footer = () => {
             <p style={col}>
               <Link to="/free-lesson" style={{ color: "#8A6A35", fontWeight: 700, textDecoration: "none" }}>שיעור ניסיון חינם 🎁</Link><br />
               <Link to="/" dir="ltr" style={linkStyle}>No Surgery FaceLift</Link><br />
-              <Link to="/bokal-massage" style={linkStyle}>עיסוי בוקאלי</Link><br />
-              <a href="https://pay.grow.link/683108334ac325d569c5949fce026da4-MzA2MzQ5Mw" target="_blank" rel="noopener noreferrer" style={linkStyle}>קורס קנזיו טייפ</a><br />
+              <Link to="/bokal-massage" style={linkStyle}>קורס עיסוי בוקאלי</Link><br />
+              <Link to="/kinesio" style={linkStyle}>קורס קנזיו</Link><br />
               <a href="https://pay.grow.link/03bd5d33e3cd3189e61e734b8db6f966-MjgzODg0Mw" target="_blank" rel="noopener noreferrer" style={linkStyle}>קורס כוסות רוח <span style={{ fontSize: 12, color: "#7A7066" }}>(בקרוב)</span></a>
             </p>
           </div>

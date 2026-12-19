@@ -39,15 +39,12 @@ const Navigation = () => {
             <Link to="/free-lesson" className="font-inter text-turquoise font-semibold hover:text-turquoise/80 transition-colors">
               שיעור ניסיון חינם 🎁
             </Link>
-            <Link to="/bonus" className="font-inter text-foreground hover:text-turquoise transition-colors">
-              בונוס מיוחד
-            </Link>
-            <Link to="/bonuses" className="font-inter text-foreground hover:text-turquoise transition-colors">
-              בונוסים נוספים
-            </Link>
             {/* ✅ תוקן: מ- "//bokal-massage" ל- "/bokal-massage" */}
             <Link to="/bokal-massage" className="font-inter text-foreground hover:text-turquoise transition-colors">
-              עיסוי בוקאלי
+              קורס עיסוי בוקאלי
+            </Link>
+            <Link to="/kinesio" className="font-inter text-foreground hover:text-turquoise transition-colors">
+              קורס קנזיו
             </Link>
             <Link to="/faq" className="font-inter text-foreground hover:text-turquoise transition-colors">
               שאלות ותשובות
@@ -126,8 +123,12 @@ const Navigation = () => {
                 className="font-inter text-foreground hover:text-turquoise transition-colors" 
                 onClick={() => setIsMenuOpen(false)}
               >
-                עיסוי בוקאלי
-              </Link>
+              קורס עיסוי בוקאלי
+            </Link>
+            <Link to="/kinesio" className="font-inter text-foreground hover:text-turquoise transition-colors" 
+                onClick={() => setIsMenuOpen(false)}>
+              קורס קנזיו
+            </Link>
               <Link 
                 to="/faq" 
                 className="font-inter text-foreground hover:text-turquoise transition-colors" 
