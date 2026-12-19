@@ -94,7 +94,7 @@ const BokalMassagePage = () => {
 
               {/* What it does */}
               <div className="space-y-6">
-                <h3 className="font-playfair text-3xl font-bold text-gold mb-12">
+                <h3 className="font-playfair text-3xl font-bold text-turquoise mb-12">
                   מה העיסוי עושה בפועל?
                 </h3>
                 <div className="grid md:grid-cols-2 gap-8">
@@ -124,7 +124,7 @@ const BokalMassagePage = () => {
                   <div className="w-16 h-16 bg-gold/10 rounded-2xl flex items-center justify-center">
                     <span className="text-3xl">👩</span>
                   </div>
-                  <h3 className="font-playfair text-3xl font-bold text-gold mb-6">
+                  <h3 className="font-playfair text-3xl font-bold text-turquoise mb-6">
                     למי זה מתאים?
                   </h3>
                   <div className="grid md:grid-cols-2 gap-8 max-w-3xl">
@@ -145,7 +145,7 @@ const BokalMassagePage = () => {
 
               {/* Course content */}
               <div className="space-y-6">
-                <h3 className="font-playfair text-3xl font-bold text-soft-pink-darker mb-12">
+                <h3 className="font-playfair text-3xl font-bold text-turquoise mb-12">
                   מה כולל הקורס הדיגיטלי?
                 </h3>
                 <div className="grid md:grid-cols-2 gap-8">
@@ -178,7 +178,7 @@ const BokalMassagePage = () => {
                 <p className="text-2xl font-bold text-foreground mb-8">
                   וכשיש לך את הידע – את לא תלויה בטיפולים חוזרים.
                 </p>
-                <p className="text-xl font-bold text-gold">זה ידע שנשאר איתך.</p>
+                <p className="text-xl font-bold text-turquoise">זה ידע שנשאר איתך.</p>
               </div>
 
               {/* About me - מסגרת צבעונית דקה מהאתר */}
@@ -194,7 +194,7 @@ const BokalMassagePage = () => {
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-inter leading-relaxed">
                   אני דינה, מומחית לאימון פנים ושיטות טבעיות לפיסול ושימור מראה צעיר.
                   <br/>
-                  <strong className="text-gold block mt-4">מלמדת עבודה חכמה ומדויקת.</strong>
+                  <strong className="text-turquoise block mt-4">מלמדת עבודה חכמה ומדויקת.</strong>
                 </p>
               </div>
 
@@ -205,7 +205,7 @@ const BokalMassagePage = () => {
                 </h2>
                 <p className="text-2xl text-muted-foreground font-inter leading-relaxed">
                   אם את רוצה להרגיש ולראות שינוי אמיתי בפנים —<br />
-                  <span className="text-gold font-bold">זה הזמן.</span>
+                  <span className="text-turquoise font-bold">זה הזמן.</span>
                 </p>
                 <a
                   href="https://pay.grow.link/a945d77c5108f5af93b019bb29edc660-MzAxNDE2NQ"
