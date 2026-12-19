@@ -46,6 +46,16 @@ const BuyButton = ({ dark = false }: { dark?: boolean }) => (
   </a>
 );
 
+const Gift = ({ onDark = false }: { onDark?: boolean }) => (
+  <div style={{ display: "inline-flex", alignItems: "center", gap: 12, textAlign: "right", padding: "14px 22px", borderRadius: 16, background: onDark ? "rgba(216,180,122,.14)" : "#FFFFFF", border: onDark ? "1px solid #8A6A35" : "2px solid #9C7A3F", color: onDark ? "#F4EEE6" : "#141214", boxShadow: onDark ? "none" : "0 8px 22px rgba(20,18,20,.08)" }}>
+    <span aria-hidden style={{ fontSize: 30, lineHeight: 1 }}>🎁</span>
+    <span>
+      <b style={{ display: "block", fontWeight: 800, color: onDark ? "#E9CD94" : "#8A6A35" }}>מתנה לכל רוכשת</b>
+      <span style={{ fontWeight: 600 }}>קנזיו טייפ לפנים – כולל משלוח</span>
+    </span>
+  </div>
+);
+
 const Kinesio = () => (
   <div dir="rtl" lang="he" style={{ fontFamily: font, color: "#141214", fontSize: "clamp(17px,1.4vw,19px)", lineHeight: 1.6 }}>
     <SEO title="קורס קנזיו לפנים | Dina Face Fitness" description="ללמוד להדביק קנזיו טייפ על הפנים בעצמך – נכון, בבטחה ובבית. קורס דיגיטלי עם דינה." />
@@ -69,7 +79,9 @@ const Kinesio = () => (
             <span key={c} style={{ background: "rgba(255,255,255,.05)", border: "1px solid #4A4238", color: "#E6DFD5", borderRadius: 999, padding: "6px 16px" }}>{c}</span>
           ))}
         </div>
-        <div style={{ marginTop: 28 }}><BuyButton /></div>
+        <div style={{ marginTop: 26 }}><Gift onDark /></div>
+        <p style={{ margin: "22px 0 0" }}><b style={{ fontFamily: "'Rubik',sans-serif", fontSize: "clamp(40px,5vw,56px)", fontWeight: 900, color: "#E9CD94", lineHeight: 1 }}>279 ₪</b></p>
+        <div style={{ marginTop: 18 }}><BuyButton /></div>
       </div>
     </section>
 
@@ -130,7 +142,9 @@ const Kinesio = () => (
     <section style={{ background: "#D8B47A", padding: "clamp(36px,5vw,60px) 0", textAlign: "center" }}>
       <div style={{ ...wrap, maxWidth: 760 }}>
         <h2 style={h2}>מוכנה להוסיף לשגרה שלך כלי שעובד גם כשאת לא מתאמנת?</h2>
-        <div style={{ marginTop: 24 }}><BuyButton dark /></div>
+        <div style={{ marginTop: 22 }}><Gift /></div>
+        <p style={{ margin: "20px 0 0" }}><b style={{ fontFamily: "'Rubik',sans-serif", fontSize: "clamp(44px,6vw,64px)", fontWeight: 900, lineHeight: 1 }}>279 ₪</b></p>
+        <div style={{ marginTop: 18 }}><BuyButton dark /></div>
       </div>
     </section>
   </div>
