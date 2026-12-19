@@ -95,7 +95,7 @@ export default function Preview() {
                 <h3 className="font-playfair text-xl font-bold text-foreground mb-1">{c.title}</h3>
                 <p className="text-gray-600 text-sm mb-4">{c.description}</p>
                 <ul className="space-y-1.5 mb-5">
-                  {(c.lessons.length ? c.lessons : [c.coming_soon ? "השיעורים יעלו בקרוב" : "הקורס המלא"]).map((t, i) => (
+                  {(c.lessons.length ? c.lessons : [c.coming_soon ? "השיעורים יעלו בקרוב" : "שיעור 1"]).map((t, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm bg-gray-50 rounded-lg px-3 py-2 text-gray-500">
                       <span aria-hidden>🔒</span><span className="truncate">{t}</span>
                     </li>
@@ -104,7 +104,7 @@ export default function Preview() {
                 {c.sales_url && !c.coming_soon ? (
                   <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
                     className="mt-auto block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition">
-                    לרכישה ופתיחת כל השיעורים 🛒
+                    {c.lessons.length > 1 ? "לרכישה ופתיחת כל השיעורים 🛒" : "לרכישה ופתיחת השיעור 🛒"}
                   </a>
                 ) : (
                   <div className="mt-auto text-center w-full bg-muted text-muted-foreground py-3 rounded-full font-semibold">בקרוב ⏳</div>
