@@ -56,7 +56,7 @@ const Gift = ({ onDark = false }: { onDark?: boolean }) => (
     <span aria-hidden style={{ fontSize: 30, lineHeight: 1 }}>🎁</span>
     <span>
       <b style={{ display: "block", fontWeight: 800, color: onDark ? "#E9CD94" : "#8A6A35" }}>כלול במחיר</b>
-      <span style={{ fontWeight: 600 }}>גליל טייפ 5 מטר + משלוח עד הבית</span>
+      <span style={{ fontWeight: 600 }}>גליל טייפ 5 מטר + משלוח</span>
     </span>
   </div>
 );
