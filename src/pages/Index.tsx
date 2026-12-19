@@ -54,21 +54,24 @@ const areas = [
 ];
 
 const lessons = [
-  "הכנה והפעלה של המערכת הלימפטית.",
-  "עבודה על החלק התחתון של הפנים – צוואר, לסת וסנטר.",
-  "עבודה על מרכז הפנים – לחיים, עצמות לחיים, שפתיים ואזור האף.",
-  "עבודה על החלק העליון – עיניים, מצח ובין הגבות.",
-  "יציבה, צוואר והרגלים שמשפיעים על מראה הפנים.",
-  "טכניקות מתקדמות לעבודה ממוקדת.",
-  "בונוס – גמישות אצבעות הרגליים.",
-  "בונוס – עבודה על רצפת האגן.",
+  { t: "עבודה על המערכת הלימפטית, זרימת הדם והצוואר", d: "תרגילים לשיפור זרימת הדם והלימפה, חיזוק ושיפור אזור הצוואר והדקולטה. בסיס חשוב לכל התרגול." },
+  { t: "השליש התחתון של הפנים", d: "סנטר, שפתיים, לחיים, שרירי לעיסה, אף, קו לסת ותרגילים נגד סנטר כפול." },
+  { t: "עיניים ומצח", d: "תרגילים מדויקים לחיזוק אזור העיניים, הרמת העפעפיים והחלקת המצח." },
+  { t: "תרגילים ליציבה נכונה", d: "תרגילים לשיפור היציבה, שמשפיעה באופן ישיר על מראה הפנים." },
+  { t: "שיעור מלא ללא הסברים", d: "כל התרגילים מהדקולטה ועד קודקוד הראש ברצף אחד – מושלם לתרגול יומי." },
+];
+
+const bonuses = [
+  { t: "תרגילים מתקדמים", d: "תרגילים מורכבים יותר לתוצאות מתקדמות ולשיפור מואץ." },
+  { t: "תרגילים לאצבעות הרגליים", d: "קשר ישיר לעמוד השדרה וליציבה נכונה." },
+  { t: "תרגילים לשרירי רצפת האגן", d: "משפיעים בעקיפין על המראה, היציבה והתחושה הכללית." },
 ];
 
 const Index = () => (
   <div className="home-he min-h-screen bg-background text-foreground" dir="rtl" lang="he">
     <SEO
       title="No Surgery Face Lift – אימון פנים טבעי עם דינה"
-      description="קורס אימון פנים דיגיטלי: 8 שיעורים ואימון מלא של 22 דקות לכל הפנים והצוואר – בדרך טבעית, ממוקדת ומסודרת."
+      description="קורס אימון פנים דיגיטלי: 5 שיעורים, 3 שיעורי בונוס ואימון מלא של 22 דקות לכל הפנים והצוואר – בדרך טבעית, ממוקדת ומסודרת."
     />
     <Navigation />
 
@@ -98,7 +101,7 @@ const Index = () => (
               </Link>
             </div>
             <div className="flex flex-wrap gap-3 justify-center lg:justify-start pt-2 text-sm">
-              {["אימון של 22 דקות", "8 שיעורים דיגיטליים", "כל אזורי הפנים והצוואר"].map((t) => (
+              {["אימון של 22 דקות", "5 שיעורים + 3 בונוס", "כל אזורי הפנים והצוואר"].map((t) => (
                 <span key={t} className="bg-white/80 border border-border rounded-full px-4 py-1.5 shadow-sm">
                   {t}
                 </span>
@@ -277,21 +280,41 @@ const Index = () => (
         <div className="text-center mb-10">
           <Eyebrow>תוכן הקורס</Eyebrow>
           <H2>מה מחכה לך בתוך הקורס?</H2>
-          <p className="text-xl text-muted-foreground mt-4">8 שיעורים דיגיטליים שילוו אותך שלב אחר שלב:</p>
+          <p className="text-xl text-muted-foreground mt-4">5 שיעורים שילוו אותך שלב אחר שלב, ועוד 3 שיעורי בונוס:</p>
         </div>
+        <h3 className="text-2xl font-bold mb-4">5 שיעורי הקורס</h3>
         <ol className="grid md:grid-cols-2 gap-4">
-          {lessons.map((t, i) => (
-            <li key={t} className="bg-white rounded-2xl p-5 shadow-soft flex gap-4 items-center">
-              <span className={`shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg ${i >= 6 ? "bg-gold text-white" : "bg-turquoise/15 text-turquoise"}`}>
+          {lessons.map((l, i) => (
+            <li key={l.t} className="bg-white rounded-2xl p-5 shadow-soft flex gap-4 items-start">
+              <span className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg bg-turquoise/15 text-turquoise">
                 {i + 1}
               </span>
-              <span className="text-lg">{t}</span>
+              <span>
+                <span className="block text-sm font-semibold text-muted-foreground">שיעור {i + 1}</span>
+                <span className="block text-lg font-bold">{l.t}</span>
+                <span className="block text-base text-muted-foreground mt-1">{l.d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <h3 className="text-2xl font-bold mt-10 mb-4">3 שיעורי בונוס</h3>
+        <ol className="grid md:grid-cols-2 gap-4">
+          {bonuses.map((l, i) => (
+            <li key={l.t} className="bg-white rounded-2xl p-5 shadow-soft flex gap-4 items-start">
+              <span className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg bg-gold text-white">
+                {i + 1}
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-muted-foreground">בונוס {i + 1}</span>
+                <span className="block text-lg font-bold">{l.t}</span>
+                <span className="block text-base text-muted-foreground mt-1">{l.d}</span>
+              </span>
             </li>
           ))}
         </ol>
         <div className="mt-8 rounded-3xl bg-gradient-primary text-white p-6 md:p-8 text-center shadow-elegant">
           <p className="text-xl md:text-2xl font-semibold leading-relaxed">
-            בנוסף, תקבלי אימון מלא ורציף של 22 דקות, שמחבר את כל העבודה לתוכנית אחת ברורה.
+            בשיעור 5 מחכה לך אימון מלא ורציף של 22 דקות, שמחבר את כל העבודה לתוכנית אחת ברורה.
           </p>
         </div>
       </div>
@@ -418,7 +441,7 @@ const Index = () => (
           <p className="text-xl text-muted-foreground mt-4 mb-8">כל מה שאת צריכה כדי להתחיל נמצא במקום אחד:</p>
           <ul className="space-y-3 text-lg text-right max-w-md mx-auto mb-10">
             {[
-              "8 שיעורים דיגיטליים.",
+              "5 שיעורים + 3 שיעורי בונוס.",
               "אימון פנים מלא של 22 דקות.",
               "הסברים והדגמות מפורטות.",
               "עבודה על כל אזורי הפנים והצוואר.",
