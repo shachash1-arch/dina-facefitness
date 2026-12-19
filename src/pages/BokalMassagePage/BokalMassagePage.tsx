@@ -7,7 +7,7 @@ const BokalMassagePage = () => {
       <Navigation />
       <main className="min-h-screen bg-gradient-hero pt-20">
         {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center bg-gradient-hero overflow-hidden pt-20">
+        <section className="relative flex justify-center bg-gradient-hero overflow-hidden pt-10 md:pt-14 pb-12 md:pb-16">
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-gradient-soft opacity-80"></div>
           </div>
