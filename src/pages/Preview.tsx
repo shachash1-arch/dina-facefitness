@@ -95,7 +95,7 @@ export default function Preview() {
                 <h3 className="font-playfair text-xl font-bold text-foreground mb-1">{c.title}</h3>
                 <p className="text-gray-600 text-sm mb-4">{c.description}</p>
                 <ul className="space-y-1.5 mb-5">
-                  {(c.lessons.length ? c.lessons : [c.coming_soon ? "השיעורים יעלו בקרוב" : "שיעור 1"]).map((t, i) => (
+                  {(c.lessons.length ? c.lessons : [c.coming_soon ? "השיעורים יעלו בקרוב" : "שיעור מלא"]).map((t, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm bg-gray-50 rounded-lg px-3 py-2 text-gray-500">
                       <span aria-hidden>🔒</span><span className="truncate">{t}</span>
                     </li>
