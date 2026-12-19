@@ -144,3 +144,9 @@ All colors MUST be HSL.
 .nav-dark .border-border\/50 { border-color: #2E2A2E !important; }
 .nav-dark .bg-gradient-primary { background: #D8B47A !important; color: #141214 !important; border-radius: 12px; font-weight: 700; }
 .nav-dark .bg-gradient-primary:hover { background: #F0D3A0 !important; }
+
+/* Large image/placeholder blocks: dark like the homepage, not brown */
+.bg-ink { background: radial-gradient(circle at 30% 20%, rgba(216,180,122,.22), transparent 60%), #1F1C20; }
+/* Buttons: light gold with dark text, like the homepage */
+.bg-gradient-primary:not(.bg-clip-text) { background: linear-gradient(135deg,#C9A15E,#E9CD94 55%,#C9A15E) !important; color: #141214 !important; }
+.bg-gradient-primary:not(.bg-clip-text):hover { filter: brightness(1.05); }

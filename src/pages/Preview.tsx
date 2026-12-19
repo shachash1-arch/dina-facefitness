@@ -38,7 +38,7 @@ export default function Preview() {
               <iframe src={PROMO_EMBED} title="תרגול פרקטי לאימון פנים" className="absolute inset-0 w-full h-full border-0"
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
             ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-primary text-white gap-4">
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-ink text-white gap-4">
                 <img src="/dina-profile.jpg" alt="" className="w-20 h-20 rounded-full object-cover ring-4 ring-white/80" />
                 <p className="font-semibold text-sm">הסרטון יעלה בקרוב</p>
               </div>
@@ -85,7 +85,7 @@ export default function Preview() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {courses.map((c) => (
             <div key={c.id} className="bg-white rounded-3xl shadow-elegant overflow-hidden flex flex-col">
-              <div className="bg-gradient-primary h-28 flex items-center justify-center relative">
+              <div className="bg-ink h-28 flex items-center justify-center relative">
                 {c.image_url
                   ? <img src={c.image_url} alt={c.title} className="w-full h-full object-cover" />
                   : <img src="/dina-profile.jpg" alt="" className="w-20 h-20 rounded-full object-cover ring-4 ring-white/80 shadow-lg" />}
