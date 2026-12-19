@@ -33,7 +33,9 @@ const I = { hero, area1, area2, area3, area4, area5, area6, imagine, about };
 const R = [review1, review2, review3, review4, review5, review6, review7, review8];
 const BA = [ba1, ba2, ba3, ba4, ba5, ba6, ba7, ba8];
 
-const CSS = `.ffh *{box-sizing:border-box;min-width:0}
+const CSS = `.ffh #buy{scroll-margin-top:110px}
+.ffh header{position:sticky;top:0;z-index:50;background:#1F1C20;box-shadow:0 0 0 100vmax #1F1C20,0 1px 0 100vmax #2E2A2E;clip-path:inset(0 -100vmax -1px)}
+.ffh *{box-sizing:border-box;min-width:0}
 .ffh a{color:#D8B47A}
 .ffh a:hover{color:#F0D3A0}
 .ffh .wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,5vw,48px)}
