@@ -25,11 +25,11 @@ const Navigation = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border/50" dir="rtl">
+    <nav className="nav-dark fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border/50" dir="rtl">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link to="/" className="font-playfair text-2xl font-bold text-turquoise hover:text-turquoise/80 transition-colors whitespace-nowrap shrink-0">
-            Dina Face Fitness
+          <Link to="/" dir="ltr" style={{ color: "#F4EEE6" }} className="font-playfair text-2xl font-bold transition-colors whitespace-nowrap shrink-0">
+            Dina <span style={{ color: "#D8B47A" }}>Face Fitness</span>
           </Link>
 
           <div className="hidden xl:flex items-center gap-5 2xl:gap-8 whitespace-nowrap">
