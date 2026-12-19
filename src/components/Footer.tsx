@@ -48,7 +48,7 @@ const Footer = () => {
               <Link to="/" dir="ltr" style={linkStyle}>No Surgery FaceLift</Link><br />
               <Link to="/bokal-massage" style={linkStyle}>קורס עיסוי בוקאלי</Link><br />
               <Link to="/kinesio" style={linkStyle}>קורס קנזיו</Link><br />
-              <a href="https://pay.grow.link/03bd5d33e3cd3189e61e734b8db6f966-MjgzODg0Mw" target="_blank" rel="noopener noreferrer" style={linkStyle}>קורס כוסות רוח <span style={{ fontSize: 12, color: "#7A7066" }}>(בקרוב)</span></a>
+              <span>קורס כוסות רוח <span style={{ fontSize: 12, color: "#7A7066" }}>(בקרוב)</span></span>
             </p>
           </div>
           <div>

@@ -101,7 +101,7 @@ export default function Preview() {
                     </li>
                   ))}
                 </ul>
-                {c.sales_url ? (
+                {c.sales_url && !c.coming_soon ? (
                   <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
                     className="mt-auto block text-center w-full bg-gradient-primary hover:shadow-glow text-white py-3 rounded-full font-semibold transition">
                     לרכישה ופתיחת כל השיעורים 🛒

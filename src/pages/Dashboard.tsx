@@ -139,7 +139,7 @@ export default function Dashboard() {
                   <div className="p-4 sm:p-5 flex-1 min-w-0 flex flex-col">
                     <h4 className="font-playfair text-base sm:text-lg font-bold text-foreground mb-1 sm:mb-2">{c.title}</h4>
                     <p className="text-gray-600 text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-2">{c.description}</p>
-                    {c.coming_soon && !c.sales_url ? (
+                    {c.coming_soon || !c.sales_url ? (
                       <div className="mt-auto block text-center w-full bg-muted text-muted-foreground py-2 sm:py-2.5 text-sm sm:text-base rounded-full font-semibold cursor-default">בקרוב ⏳</div>
                     ) : (
                       <a href={c.sales_url} target={c.sales_url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
