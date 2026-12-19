@@ -1,3 +1,4 @@
+import { Gift } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
@@ -54,15 +55,15 @@ const areas = [
 ];
 
 const lessons = [
-  { t: "עבודה על המערכת הלימפטית, זרימת הדם והצוואר", d: "תרגילים לשיפור זרימת הדם והלימפה, חיזוק ושיפור אזור הצוואר והדקולטה. בסיס חשוב לכל התרגול." },
-  { t: "השליש התחתון של הפנים", d: "סנטר, שפתיים, לחיים, שרירי לעיסה, אף, קו לסת ותרגילים נגד סנטר כפול." },
-  { t: "עיניים ומצח", d: "תרגילים מדויקים לחיזוק אזור העיניים, הרמת העפעפיים והחלקת המצח." },
-  { t: "תרגילים ליציבה נכונה", d: "תרגילים לשיפור היציבה, שמשפיעה באופן ישיר על מראה הפנים." },
-  { t: "שיעור מלא ללא הסברים", d: "כל התרגילים מהדקולטה ועד קודקוד הראש ברצף אחד – מושלם לתרגול יומי." },
+  { t: "עבודה על המערכת הלימפטית, זרימת הדם והצוואר", d: "תרגילים לשיפור זרימת הדם והלימפה, חיזוק ושיפור אזור הצוואר והדקולטה.", g: "בסיס חשוב לכל התרגול" },
+  { t: "השליש התחתון של הפנים", d: "סנטר, שפתיים, לחיים, שרירי לעיסה, אף, קו לסת ותרגילים נגד סנטר כפול.", g: "מיקוד באזור התחתון" },
+  { t: "עיניים ומצח", d: "תרגילים מדויקים לחיזוק אזור העיניים, הרמת העפעפיים והחלקת המצח.", g: "מיקוד באזור העליון" },
+  { t: "תרגילים ליציבה נכונה", d: "תרגילים לשיפור היציבה, שמשפיעה באופן ישיר על מראה הפנים.", g: "יציבה" },
+  { t: "שיעור מלא ללא הסברים", d: "כל התרגילים מהדקולטה ועד קודקוד הראש ברצף אחד – מושלם לתרגול יומי.", g: "שיעור מקיף · 22 דקות" },
 ];
 
 const bonuses = [
-  { t: "תרגילים מתקדמים", d: "תרגילים מורכבים יותר לתוצאות מתקדמות ולשיפור מואץ." },
+  { t: "תרגילים מתקדמים", d: "תרגילים מורכבים יותר לתוצאות מתקדמות ולשיפור מואץ.", g: "רמה מתקדמת" },
   { t: "תרגילים לאצבעות הרגליים", d: "קשר ישיר לעמוד השדרה וליציבה נכונה." },
   { t: "תרגילים לשרירי רצפת האגן", d: "משפיעים בעקיפין על המראה, היציבה והתחושה הכללית." },
 ];
@@ -293,25 +294,25 @@ const Index = () => (
                 <span className="block text-sm font-semibold text-muted-foreground">שיעור {i + 1}</span>
                 <span className="block text-lg font-bold">{l.t}</span>
                 <span className="block text-base text-muted-foreground mt-1">{l.d}</span>
+                {"g" in l && l.g && <span className="inline-block mt-2 px-3 py-0.5 rounded-full bg-turquoise/15 text-turquoise text-sm font-semibold">{l.g}</span>}
               </span>
             </li>
           ))}
         </ol>
         <h3 className="text-2xl font-bold mt-10 mb-4">3 שיעורי בונוס</h3>
-        <ol className="grid md:grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-3 gap-4">
           {bonuses.map((l, i) => (
-            <li key={l.t} className="bg-white rounded-2xl p-5 shadow-soft flex gap-4 items-start">
-              <span className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg bg-gold text-white">
-                {i + 1}
+            <div key={l.t} className="rounded-2xl border-2 border-gold bg-gold/10 p-6 shadow-soft">
+              <span className="inline-flex items-center gap-2 rounded-full bg-gold text-white font-bold px-4 py-1">
+                <Gift className="w-4 h-4" aria-hidden="true" />
+                בונוס {i + 1}
               </span>
-              <span>
-                <span className="block text-sm font-semibold text-muted-foreground">בונוס {i + 1}</span>
-                <span className="block text-lg font-bold">{l.t}</span>
-                <span className="block text-base text-muted-foreground mt-1">{l.d}</span>
-              </span>
-            </li>
+              <h4 className="text-xl font-bold mt-4 mb-1">{l.t}</h4>
+              <p className="text-base text-muted-foreground">{l.d}</p>
+              {"g" in l && l.g && <span className="inline-block mt-3 px-3 py-0.5 rounded-full bg-gold/20 text-foreground text-sm font-semibold">{l.g}</span>}
+            </div>
           ))}
-        </ol>
+        </div>
         <div className="mt-8 rounded-3xl bg-gradient-primary text-white p-6 md:p-8 text-center shadow-elegant">
           <p className="text-xl md:text-2xl font-semibold leading-relaxed">
             בשיעור 5 מחכה לך אימון מלא ורציף של 22 דקות, שמחבר את כל העבודה לתוכנית אחת ברורה.
