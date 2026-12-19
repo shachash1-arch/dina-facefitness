@@ -6,7 +6,7 @@ import { API_BASE } from "@/lib/supabase";
 // Free preview area: the promo video is open to everyone; every course's lessons are listed but locked,
 // each with a purchase button (Grow → automatic account + email).
 // Paste the Bunny embed URL of the promo video here once it's uploaded (public library, no token auth).
-const PROMO_EMBED = "";
+const PROMO_EMBED = "https://player.mediadelivery.net/embed/847077/8a2fa686-e698-4b3e-b507-3ebe24002486?autoplay=false&loop=false&muted=false&preload=true&responsive=true";
 
 interface CatalogCourse {
   id: string; title: string; description: string; image_url: string;
