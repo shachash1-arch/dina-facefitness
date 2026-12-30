@@ -16,14 +16,15 @@ export default function Admin() {
   const [denied, setDenied] = useState(false);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [views, setViews] = useState<{ total: number; last30: number | null; last7: number | null } | null | undefined>(undefined);
   const [form, setForm] = useState({ fullName: "", email: "", phone: "", courseIds: [] as string[], months: "12", upgrade: false });
   // returning customers: No Surgery FaceLift → 5 years, other courses → 3 years
   const veteranMonths = (courseId: string) => (/facelift/i.test(courses.find((c) => c.id === courseId)?.title || "") ? "60" : "36");
 
   const load = async () => {
     try {
-      const r = await api<{ customers: Row[]; courses: Course[] }>("admin-customers");
-      setRows(r.customers); setCourses(r.courses);
+      const r = await api<{ customers: Row[]; courses: Course[]; freeLessonViews?: { total: number; last30: number | null; last7: number | null } | null }>("admin-customers");
+      setRows(r.customers); setCourses(r.courses); setViews(r.freeLessonViews ?? null);
     } catch (e: any) {
       if (await onAuthError(e)) return;
       if (e?.code === "not_admin") setDenied(true); else setMsg("שגיאה בטעינה: " + (e?.message || ""));
@@ -63,6 +64,20 @@ export default function Admin() {
         </div>
       </div>
       <main className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+        <section className="bg-white rounded-xl shadow p-6">
+          <h2 className="font-semibold text-lg mb-3">🎁 צפיות בשיעור הניסיון החינמי</h2>
+          {views === undefined ? (
+            <p className="text-sm text-gray-500">טוען…</p>
+          ) : views === null ? (
+            <p className="text-sm text-gray-500">הנתון לא זמין כרגע (צריך להגדיר בשרת את מפתח ה־API של Bunny).</p>
+          ) : (
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="rounded-lg border p-3"><div className="text-3xl font-bold text-turquoise">{views.total.toLocaleString("he-IL")}</div><div className="text-sm text-gray-500">סה״כ</div></div>
+              <div className="rounded-lg border p-3"><div className="text-3xl font-bold">{views.last30 ?? "—"}</div><div className="text-sm text-gray-500">30 ימים אחרונים</div></div>
+              <div className="rounded-lg border p-3"><div className="text-3xl font-bold">{views.last7 ?? "—"}</div><div className="text-sm text-gray-500">7 ימים אחרונים</div></div>
+            </div>
+          )}
+        </section>
         <form onSubmit={add} className="bg-white rounded-xl shadow p-6">
           <h2 className="font-semibold text-lg mb-1">הוספת לקוחה</h2>
           <p className="text-sm text-gray-500 mb-4">נוצר חשבון עם סיסמה אישית, והלקוחה מקבלת מייל אחד עם פרטי הכניסה וכל הקורסים שסימנת. אם הלקוחה כבר קיימת — הקורסים נוספים לחשבון שלה.</p>
